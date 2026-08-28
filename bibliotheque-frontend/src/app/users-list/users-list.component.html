@@ -1,5 +1,22 @@
 <h2>User List</h2>
-<table class="table table-success table-striped">
+
+<div *ngIf="loading" class="message-card message-info" role="status">
+    <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+    Chargement des utilisateurs...
+</div>
+
+<div *ngIf="!loading && errorMessage" class="message-card message-danger" role="alert">
+    <div>{{ errorMessage }}</div>
+    <button class="btn btn-outline-danger btn-sm mt-2" type="button" (click)="getUsers()">
+        Réessayer
+    </button>
+</div>
+
+<div *ngIf="!loading && !errorMessage && users.length === 0" class="message-card message-empty" role="status">
+    Aucun utilisateur trouvé
+</div>
+
+<table *ngIf="!loading && !errorMessage && users.length > 0" class="table table-success table-striped">
     <thead>
         <tr>
             <th> User ID </th>

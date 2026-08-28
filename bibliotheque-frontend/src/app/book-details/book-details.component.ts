@@ -16,8 +16,10 @@ export class BookDetailsComponent implements OnInit {
 
   id: number;
   book: Books;
-  borrow: Borrow[];
+  borrow: Borrow[] = [];
   user: Users;
+  loading = false;
+  errorMessage = '';
 
   constructor(private route: ActivatedRoute,
     private bookService: BooksService,
@@ -27,21 +29,36 @@ export class BookDetailsComponent implements OnInit {
 
   ngOnInit(): void {
     this.id = this.route.snapshot.params['bookId'];
-    // console.log(this.id);
     this.book = new Books();
-    this.bookService.getBookById(this.id).subscribe( data => {
-      this.book = data;
-      console.log(data);
-    })
+    this.loadData();
+  }
 
-    this.getBorrowHistory(this.id);
-    
+  public loadData() {
+    this.loading = true;
+    this.errorMessage = '';
+
+    this.bookService.getBookById(this.id).subscribe({
+      next: data => {
+        this.book = data;
+        this.getBorrowHistory(this.id);
+      },
+      error: error => {
+        this.errorMessage = this.extractErrorMessage(error, 'Le serveur est injoignable. Vérifiez que le backend est démarré.');
+        this.loading = false;
+      }
+    });
   }
 
   private getBorrowHistory(bookId: number) {
-    this.borrowService.getBookBorrowHistory(bookId).subscribe(data => {
-      this.borrow = data;
-      console.log(data);
+    this.borrowService.getBookBorrowHistory(bookId).subscribe({
+      next: data => {
+        this.borrow = data;
+        this.loading = false;
+      },
+      error: error => {
+        this.errorMessage = this.extractErrorMessage(error, "L'historique des emprunts est indisponible.");
+        this.loading = false;
+      }
     });
   }
 
@@ -51,5 +68,34 @@ export class BookDetailsComponent implements OnInit {
       this.user = data;
     })
     return this.user.name;
+  }
+
+  private extractErrorMessage(error: any, fallback: string): string {
+    if (error && error.error && error.error.message) {
+      return this.toReadableMessage(error.error.message, fallback);
+    }
+
+    if (error && error.status === 0) {
+      return 'Le serveur est injoignable. Vérifiez que le backend est démarré.';
+    }
+
+    return fallback;
+  }
+
+  private toReadableMessage(message: string, fallback: string): string {
+    const technicalWords = [
+      'could not execute statement',
+      'ConstraintViolationException',
+      'DataIntegrityViolationException',
+      'nested exception',
+      'SQL [',
+      'detached entity'
+    ];
+
+    if (technicalWords.some(word => message.includes(word))) {
+      return fallback;
+    }
+
+    return message;
   }
 }

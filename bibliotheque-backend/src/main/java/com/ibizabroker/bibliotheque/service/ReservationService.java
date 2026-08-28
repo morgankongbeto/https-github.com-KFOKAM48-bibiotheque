@@ -56,7 +56,7 @@ public class ReservationService {
                 .orElseThrow(() -> new NotFoundException("Aucun adhérent trouvé avec l'id " + request.getAdherentId() + "."));
 
         if (livre.getNoOfCopies() != null && livre.getNoOfCopies() > 0) {
-            throw new BusinessException("RG-01: ce livre est disponible, il ne peut pas être réservé.");
+            throw new BusinessException("Ce livre est disponible, il ne peut pas être réservé.");
         }
 
         boolean alreadyReserved = reservationRepository.existsByLivreBookIdAndAdherentUserIdAndStatutIn(
@@ -73,7 +73,7 @@ public class ReservationService {
                 ACTIVE_STATUSES
         );
         if (activeReservations >= 3) {
-            throw new BusinessException("RG-03: cet adhérent a déjà 3 réservations actives.");
+            throw new BusinessException("Cet adhérent a déjà 3 réservations actives.");
         }
 
         Date dateReservation = new Date();
@@ -133,11 +133,11 @@ public class ReservationService {
         Reservation reservation = findReservation(id);
 
         if (FINAL_STATUSES.contains(reservation.getStatut())) {
-            throw new BusinessException("RG-06: cette réservation est terminée et ne peut plus changer d'état.");
+            throw new BusinessException("Cette réservation est terminée et ne peut plus changer d'état.");
         }
 
         if (!ACTIVE_STATUSES.contains(reservation.getStatut())) {
-            throw new BusinessException("RG-05: cette réservation ne peut pas être annulée.");
+            throw new BusinessException("Cette réservation ne peut pas être annulée.");
         }
 
         reservation.setStatut(ReservationStatus.ANNULEE);

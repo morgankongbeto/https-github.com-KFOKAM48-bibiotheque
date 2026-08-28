@@ -10,7 +10,9 @@ import { BooksService } from '../_service/books.service';
 })
 export class BooksListComponent implements OnInit {
 
-  books: Books[];
+  books: Books[] = [];
+  loading = false;
+  errorMessage = '';
 
   constructor(private booksService: BooksService,
     private router: Router) { }
@@ -19,9 +21,19 @@ export class BooksListComponent implements OnInit {
     this.getBooks();
   }
 
-  private getBooks() {
-    this.booksService.getBooksList().subscribe(data =>{
-      this.books = data;
+  public getBooks() {
+    this.loading = true;
+    this.errorMessage = '';
+
+    this.booksService.getBooksList().subscribe({
+      next: data => {
+        this.books = data;
+        this.loading = false;
+      },
+      error: error => {
+        this.errorMessage = this.extractErrorMessage(error, 'Le serveur est injoignable. Vérifiez que le backend est démarré.');
+        this.loading = false;
+      }
     });
   }
 
@@ -30,8 +42,13 @@ export class BooksListComponent implements OnInit {
   }
 
   deleteBook(bookId: number) {
-    this.booksService.deleteBook(bookId).subscribe( data=> {
-      this.getBooks();
+    this.booksService.deleteBook(bookId).subscribe({
+      next: data => {
+        this.getBooks();
+      },
+      error: error => {
+        this.errorMessage = this.extractErrorMessage(error, 'La suppression du livre a échoué.');
+      }
     });
   }
 
@@ -39,4 +56,32 @@ export class BooksListComponent implements OnInit {
     this.router.navigate(['book-details', bookId ]);
   }
 
+  private extractErrorMessage(error: any, fallback: string): string {
+    if (error && error.error && error.error.message) {
+      return this.toReadableMessage(error.error.message, fallback);
+    }
+
+    if (error && error.status === 0) {
+      return 'Le serveur est injoignable. Vérifiez que le backend est démarré.';
+    }
+
+    return fallback;
+  }
+
+  private toReadableMessage(message: string, fallback: string): string {
+    const technicalWords = [
+      'could not execute statement',
+      'ConstraintViolationException',
+      'DataIntegrityViolationException',
+      'nested exception',
+      'SQL [',
+      'detached entity'
+    ];
+
+    if (technicalWords.some(word => message.includes(word))) {
+      return fallback;
+    }
+
+    return message;
+  }
 }

@@ -1,0 +1,25 @@
+.message-card {
+    border-radius: 6px;
+    margin-bottom: 16px;
+    padding: 14px 16px;
+}
+
+.message-info {
+    align-items: center;
+    background-color: #cff4fc;
+    border: 1px solid #b6effb;
+    color: #055160;
+    display: flex;
+}
+
+.message-danger {
+    background-color: #f8d7da;
+    border: 1px solid #f5c2c7;
+    color: #842029;
+}
+
+.message-empty {
+    background-color: #e2e3e5;
+    border: 1px solid #d3d6d8;
+    color: #41464b;
+}

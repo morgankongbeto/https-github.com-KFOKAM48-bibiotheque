@@ -1,5 +1,22 @@
 <h2>Book List</h2>
-<table class="table table-success table-striped">
+
+<div *ngIf="loading" class="message-card message-info" role="status">
+    <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+    Chargement des livres...
+</div>
+
+<div *ngIf="!loading && errorMessage" class="message-card message-danger" role="alert">
+    <div>{{ errorMessage }}</div>
+    <button class="btn btn-outline-danger btn-sm mt-2" type="button" (click)="getBooks()">
+        Réessayer
+    </button>
+</div>
+
+<div *ngIf="!loading && !errorMessage && books.length === 0" class="message-card message-empty" role="status">
+    Aucun livre trouvé
+</div>
+
+<table *ngIf="!loading && !errorMessage && books.length > 0" class="table table-success table-striped">
     <thead>
         <tr>
             <th> Book ID </th>

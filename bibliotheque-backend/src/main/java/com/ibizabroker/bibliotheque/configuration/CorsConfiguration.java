@@ -11,7 +11,9 @@ public class CorsConfiguration {
     private static final String GET = "GET";
     private static final String POST = "POST";
     private static final String PUT = "PUT";
+    private static final String PATCH = "PATCH";
     private static final String DELETE = "DELETE";
+    private static final String OPTIONS = "OPTIONS";
 
     @Bean
     public WebMvcConfigurer corsConfigurer() {
@@ -19,7 +21,7 @@ public class CorsConfiguration {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/**")
-                        .allowedMethods(GET, POST, PUT, DELETE)
+                        .allowedMethods(GET, POST, PUT, PATCH, DELETE, OPTIONS)
                         .allowedHeaders("*")
                         .allowedOriginPatterns("*")
                         .allowCredentials(true);

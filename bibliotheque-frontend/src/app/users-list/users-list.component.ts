@@ -10,26 +10,30 @@ import { UsersService } from '../_service/users.service';
 })
 export class UsersListComponent implements OnInit {
 
-  users: Users[];
+  users: Users[] = [];
+  loading = false;
+  errorMessage = '';
 
   constructor(private usersService: UsersService,
     private router: Router) { }
 
   ngOnInit(): void {
     this.getUsers();
-    // this.users = [{
-    //   "userId": 1,
-    //   "name": "tarun",
-    //   "username": "tarungowda",
-    //   "role": "STUDENT",
-    //   "password": "sdklfjlakdsf"
-    // }]
   }
 
-  private getUsers() {
-    this.usersService.getUsersList().subscribe(data =>{
-      this.users = data;
-      console.log(this.users);
+  getUsers() {
+    this.loading = true;
+    this.errorMessage = '';
+
+    this.usersService.getUsersList().subscribe({
+      next: data => {
+        this.users = data;
+        this.loading = false;
+      },
+      error: error => {
+        this.errorMessage = this.extractErrorMessage(error, 'Le serveur est injoignable. Vérifiez que le backend est démarré.');
+        this.loading = false;
+      }
     });
   }
 
@@ -41,4 +45,32 @@ export class UsersListComponent implements OnInit {
     this.router.navigate(['update-user', userId ]);
   }
 
+  private extractErrorMessage(error: any, fallback: string): string {
+    if (error && error.error && error.error.message) {
+      return this.toReadableMessage(error.error.message, fallback);
+    }
+
+    if (error && error.status === 0) {
+      return 'Le serveur est injoignable. Vérifiez que le backend est démarré.';
+    }
+
+    return fallback;
+  }
+
+  private toReadableMessage(message: string, fallback: string): string {
+    const technicalWords = [
+      'could not execute statement',
+      'ConstraintViolationException',
+      'DataIntegrityViolationException',
+      'nested exception',
+      'SQL [',
+      'detached entity'
+    ];
+
+    if (technicalWords.some(word => message.includes(word))) {
+      return fallback;
+    }
+
+    return message;
+  }
 }
