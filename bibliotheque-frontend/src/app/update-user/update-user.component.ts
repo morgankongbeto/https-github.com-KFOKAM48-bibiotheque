@@ -11,7 +11,8 @@ import { UsersService } from '../_service/users.service';
 export class UpdateUserComponent implements OnInit {
 
   userId: number;
-  user: Users = new Users();
+  user: Users = Object.assign(new Users(), { role: [{ roleName: '' }] });
+  errorMessage = '';
   constructor(private usersService: UsersService,
     private route: ActivatedRoute,
     private router: Router) { }
@@ -20,14 +21,33 @@ export class UpdateUserComponent implements OnInit {
     this.userId = this.route.snapshot.params['userId'];
     this.usersService.getUserById(this.userId).subscribe(data => {
       this.user = data;
+      if (!this.user.role || this.user.role.length === 0) {
+        this.user.role = [{ roleName: '' }];
+      }
     })
   }
 
   onSubmit() {
-    this.usersService.updateUser(this.userId, this.user).subscribe( data =>{
+    const userToUpdate: Partial<Users> = {
+      name: this.user.name,
+      username: this.user.username,
+      role: this.user.role
+    };
+
+    if (this.user.password && this.user.password.trim() !== '') {
+      userToUpdate.password = this.user.password;
+    }
+
+    this.errorMessage = '';
+
+    this.usersService.updateUser(this.userId, userToUpdate).subscribe( data =>{
         this.goToUsersList();
     },
-    error => console.log(error));
+    error => {
+      this.errorMessage = error && error.error && error.error.message
+        ? error.error.message
+        : 'La modification de l’utilisateur a échoué.';
+    });
   }
 
   goToUsersList() {

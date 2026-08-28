@@ -1,0 +1,129 @@
+<div class="reservations-page">
+  <div class="page-heading d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+    <div>
+      <h2>Gestion des réservations</h2>
+      <p class="text-muted mb-0">Créer, consulter et annuler les réservations de livres indisponibles.</p>
+    </div>
+
+    <div class="filter-box">
+      <label class="form-label" for="statut">Filtrer par statut</label>
+      <select class="form-select" id="statut" name="statut" [(ngModel)]="selectedStatus" (change)="onFilterChange()">
+        <option *ngFor="let status of statusOptions" [ngValue]="status">{{ status }}</option>
+      </select>
+    </div>
+  </div>
+
+  <app-reservation-form
+    [books]="books"
+    [users]="users"
+    [loading]="saving"
+    [message]="formMessage"
+    (createReservation)="createReservation($event)">
+  </app-reservation-form>
+
+  <div *ngIf="successMessage" class="message-card message-success" role="status">
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="loading" class="message-card message-info" role="status">
+    <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+    Chargement des réservations...
+  </div>
+
+  <div *ngIf="!loading && errorMessage" class="message-card message-danger" role="alert">
+    <div>{{ errorMessage }}</div>
+    <button class="btn btn-outline-danger btn-sm mt-2" type="button" (click)="loadData()">
+      Réessayer
+    </button>
+  </div>
+
+  <div *ngIf="!loading && !errorMessage && reservations.length === 0" class="message-card message-empty" role="status">
+    Aucune réservation
+  </div>
+
+  <app-reservations-list
+    *ngIf="!loading && !errorMessage && reservations.length > 0"
+    [reservations]="reservations"
+    (viewReservation)="viewReservation($event)"
+    (deleteReservation)="deleteReservation($event)"
+    (cancelReservation)="cancelReservation($event)">
+  </app-reservations-list>
+
+  <div *ngIf="selectedReservation" class="modal-backdrop-custom" (click)="closeDetailsModal()"></div>
+  <div *ngIf="selectedReservation" class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="reservationDetailsTitle">
+    <div class="confirm-modal-content">
+      <h3 id="reservationDetailsTitle">Détail de la réservation</h3>
+      <dl class="reservation-details">
+        <div>
+          <dt>Livre</dt>
+          <dd>{{ selectedReservation.livreNom }}</dd>
+        </div>
+        <div>
+          <dt>Adhérent</dt>
+          <dd>{{ selectedReservation.adherentUsername }}</dd>
+        </div>
+        <div>
+          <dt>Statut</dt>
+          <dd>{{ selectedReservation.statut }}</dd>
+        </div>
+        <div>
+          <dt>Date de réservation</dt>
+          <dd>{{ selectedReservation.dateReservation | date:'dd/MM/yyyy HH:mm' }}</dd>
+        </div>
+        <div>
+          <dt>Date d'expiration</dt>
+          <dd>{{ selectedReservation.dateExpiration | date:'dd/MM/yyyy HH:mm' }}</dd>
+        </div>
+      </dl>
+      <div class="confirm-actions">
+        <button class="btn btn-success" type="button" (click)="closeDetailsModal()">
+          Fermer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="reservationToCancel" class="modal-backdrop-custom" (click)="closeCancelModal()"></div>
+  <div *ngIf="reservationToCancel" class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="cancelReservationTitle">
+    <div class="confirm-modal-content">
+      <h3 id="cancelReservationTitle">Annuler la réservation</h3>
+      <p>
+        Confirmer l'annulation de la réservation du livre
+        <strong>{{ reservationToCancel.livreNom }}</strong>
+        pour
+        <strong>{{ reservationToCancel.adherentUsername }}</strong> ?
+      </p>
+      <div class="confirm-actions">
+        <button class="btn btn-outline-secondary" type="button" (click)="closeCancelModal()" [disabled]="cancelling">
+          Garder
+        </button>
+        <button class="btn btn-danger" type="button" (click)="confirmCancelReservation()" [disabled]="cancelling">
+          <span *ngIf="cancelling" class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+          Annuler la réservation
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="reservationToDelete" class="modal-backdrop-custom" (click)="closeDeleteModal()"></div>
+  <div *ngIf="reservationToDelete" class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="deleteReservationTitle">
+    <div class="confirm-modal-content">
+      <h3 id="deleteReservationTitle">Supprimer la réservation</h3>
+      <p>
+        Supprimer définitivement la réservation du livre
+        <strong>{{ reservationToDelete.livreNom }}</strong>
+        pour
+        <strong>{{ reservationToDelete.adherentUsername }}</strong> ?
+      </p>
+      <div class="confirm-actions">
+        <button class="btn btn-outline-secondary" type="button" (click)="closeDeleteModal()" [disabled]="deleting">
+          Garder
+        </button>
+        <button class="btn btn-danger" type="button" (click)="confirmDeleteReservation()" [disabled]="deleting">
+          <span *ngIf="deleting" class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+          Supprimer
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

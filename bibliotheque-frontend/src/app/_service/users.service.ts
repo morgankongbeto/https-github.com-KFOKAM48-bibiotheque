@@ -58,7 +58,7 @@ export class UsersService {
     return this.httpClient.get<Users>(`${this.baseURL}/${userId}`);
   }
 
-  updateUser(userId: number, user: Users): Observable<Object> {
+  updateUser(userId: number, user: Partial<Users>): Observable<Object> {
     return this.httpClient.put(`${this.baseURL}/${userId}`, user);
   }
 

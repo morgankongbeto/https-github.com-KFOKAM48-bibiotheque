@@ -1,0 +1,142 @@
+.reservations-page {
+    padding-bottom: 24px;
+}
+
+.page-heading {
+    border-bottom: 1px solid #dee2e6;
+    padding-bottom: 16px;
+}
+
+.reservations-page h2 {
+    margin-bottom: 4px;
+}
+
+.filter-box {
+    min-width: 240px;
+}
+
+.message-card {
+    border-radius: 6px;
+    margin-bottom: 16px;
+    padding: 14px 16px;
+}
+
+.message-success {
+    background-color: #d1e7dd;
+    border: 1px solid #badbcc;
+    color: #0f5132;
+}
+
+.message-info {
+    align-items: center;
+    background-color: #cff4fc;
+    border: 1px solid #b6effb;
+    color: #055160;
+    display: flex;
+}
+
+.message-danger {
+    background-color: #f8d7da;
+    border: 1px solid #f5c2c7;
+    color: #842029;
+}
+
+.message-empty {
+    background-color: #e2e3e5;
+    border: 1px solid #d3d6d8;
+    color: #41464b;
+}
+
+.modal-backdrop-custom {
+    background: rgba(0, 0, 0, 0.45);
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 1040;
+}
+
+.confirm-modal {
+    align-items: center;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    left: 0;
+    padding: 16px;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 1050;
+}
+
+.confirm-modal-content {
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+    color: #212529;
+    max-width: 520px;
+    padding: 22px;
+    width: 100%;
+}
+
+.confirm-modal-content h3 {
+    color: #212529;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.confirm-modal-content p {
+    color: #495057;
+    margin-bottom: 0;
+}
+
+.reservation-details {
+    display: grid;
+    gap: 10px;
+    margin: 14px 0 0;
+}
+
+.reservation-details div {
+    border-bottom: 1px solid #e9ecef;
+    display: grid;
+    gap: 8px;
+    grid-template-columns: 150px 1fr;
+    padding-bottom: 10px;
+}
+
+.reservation-details dt {
+    color: #495057;
+    font-weight: 700;
+}
+
+.reservation-details dd {
+    color: #212529;
+    margin-bottom: 0;
+}
+
+.confirm-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+
+@media (max-width: 767px) {
+    .filter-box {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .confirm-actions {
+        flex-direction: column-reverse;
+    }
+
+    .confirm-actions .btn {
+        width: 100%;
+    }
+
+    .reservation-details div {
+        grid-template-columns: 1fr;
+    }
+}

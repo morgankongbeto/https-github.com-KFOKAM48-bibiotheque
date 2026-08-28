@@ -1,5 +1,8 @@
 package com.ibizabroker.bibliotheque.entity;
 
+import lombok.Data;
+
+@Data
 public class JwtResponse {
 
     private Users user;
@@ -7,22 +10,6 @@ public class JwtResponse {
 
     public JwtResponse(Users user, String jwtToken) {
         this.user = user;
-        this.jwtToken = jwtToken;
-    }
-
-    public Users getUser() {
-        return user;
-    }
-
-    public void setUser(Users user) {
-        this.user = user;
-    }
-
-    public String getJwtToken() {
-        return jwtToken;
-    }
-
-    public void setJwtToken(String jwtToken) {
         this.jwtToken = jwtToken;
     }
 }

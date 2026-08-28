@@ -14,6 +14,7 @@ import com.ibizabroker.bibliotheque.exceptions.BusinessException;
 import com.ibizabroker.bibliotheque.exceptions.NotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Arrays;
 import java.util.Calendar;
@@ -44,6 +45,7 @@ public class ReservationService {
     @Autowired
     private UsersRepository usersRepository;
 
+    @Transactional
     public ReservationResponse createReservation(ReservationRequest request) {
         validateCreateRequest(request);
         expireOutdatedReservations();
@@ -86,6 +88,7 @@ public class ReservationService {
         return toResponse(reservationRepository.save(reservation));
     }
 
+    @Transactional
     public List<ReservationResponse> getReservations(ReservationStatus statut, Integer adherentId) {
         expireOutdatedReservations();
 
@@ -106,6 +109,7 @@ public class ReservationService {
                 .collect(Collectors.toList());
     }
 
+    @Transactional
     public List<ReservationResponse> getExpiredReservations() {
         expireOutdatedReservations();
 
@@ -114,6 +118,7 @@ public class ReservationService {
                 .collect(Collectors.toList());
     }
 
+    @Transactional(readOnly = true)
     public ReservationResponse getReservationById(Integer id) {
         expireOutdatedReservations();
 
@@ -121,6 +126,7 @@ public class ReservationService {
         return toResponse(reservation);
     }
 
+    @Transactional
     public ReservationResponse cancelReservation(Integer id) {
         expireOutdatedReservations();
 
@@ -138,6 +144,7 @@ public class ReservationService {
         return toResponse(reservationRepository.save(reservation));
     }
 
+    @Transactional
     public void deleteReservation(Integer id) {
         expireOutdatedReservations();
 
@@ -145,6 +152,7 @@ public class ReservationService {
         reservationRepository.delete(reservation);
     }
 
+    @Transactional
     public void expireOutdatedReservations() {
         List<Reservation> outdatedReservations = reservationRepository.findByStatutInAndDateExpirationBefore(
                 ACTIVE_STATUSES,
