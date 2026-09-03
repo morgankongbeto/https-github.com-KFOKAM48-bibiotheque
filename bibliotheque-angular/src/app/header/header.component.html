@@ -1,0 +1,60 @@
+<nav class="riwaq-nav" [class.scrolled]="isScrolled">
+  <div class="nav-container">
+    <a class="nav-brand" routerLink="/">
+      <span class="brand-icon"><i-lucide name="book-open" [size]="28"></i-lucide></span>
+      <div class="brand-text">
+        <span class="brand-name">{{ 'brand.name' | t }}</span>
+      </div>
+    </a>
+
+    <button class="nav-toggle" (click)="toggleMobile()" [attr.aria-expanded]="mobileOpen" aria-label="Menu">
+      <i-lucide [name]="mobileOpen ? 'x' : 'menu'" [size]="24"></i-lucide>
+    </button>
+
+    <div class="nav-links" [class.open]="mobileOpen">
+      <a routerLink="/books" routerLinkActive="active" class="nav-link" (click)="closeMobile()">
+        <i-lucide name="book-open" [size]="18"></i-lucide>
+        <span>{{ 'nav.books' | t }}</span>
+      </a>
+      <a *ngIf="isAdmin" routerLink="/users" routerLinkActive="active" class="nav-link" (click)="closeMobile()">
+        <i-lucide name="users" [size]="18"></i-lucide>
+        <span>{{ 'nav.users' | t }}</span>
+      </a>
+      <a *ngIf="isAdmin" routerLink="/reservations" routerLinkActive="active" class="nav-link" (click)="closeMobile()">
+        <i-lucide name="calendar" [size]="18"></i-lucide>
+        <span>{{ 'nav.reservations' | t }}</span>
+      </a>
+      <a *ngIf="isAdmin" routerLink="/borrow-book" routerLinkActive="active" class="nav-link" (click)="closeMobile()">
+        <i-lucide name="arrow-left-right" [size]="18"></i-lucide>
+        <span>{{ 'nav.borrow' | t }}</span>
+      </a>
+    </div>
+
+    <div class="nav-actions" [class.open]="mobileOpen">
+      <button class="nav-icon-btn" (click)="toggleTheme()" [attr.aria-label]="isDarkMode ? ('theme.light' | t) : ('theme.dark' | t)">
+        <i-lucide [name]="isDarkMode ? 'sun' : 'moon'" [size]="20"></i-lucide>
+      </button>
+      <button class="nav-icon-btn" (click)="toggleLang()" [attr.aria-label]="lang === 'fr' ? 'English' : 'Français'">
+        <i-lucide name="globe" [size]="20"></i-lucide>
+        <span class="lang-label">{{ lang === 'fr' ? 'EN' : 'FR' }}</span>
+      </button>
+
+      <ng-container *ngIf="isLoggedIn; else loginBtn">
+        <span class="nav-greeting hidden-desktop">
+          <i-lucide name="user" [size]="16"></i-lucide>
+          {{ 'nav.greeting' | t }} {{ username }}
+        </span>
+        <button class="btn-riwaq btn-riwaq-sm btn-riwaq-ghost" (click)="logout(); closeMobile()">
+          <i-lucide name="log-out" [size]="16"></i-lucide>
+          {{ 'nav.logout' | t }}
+        </button>
+      </ng-container>
+      <ng-template #loginBtn>
+        <a routerLink="/login" class="btn-riwaq btn-riwaq-sm" (click)="closeMobile()">
+          <i-lucide name="log-in" [size]="16"></i-lucide>
+          {{ 'nav.login' | t }}
+        </a>
+      </ng-template>
+    </div>
+  </div>
+</nav>

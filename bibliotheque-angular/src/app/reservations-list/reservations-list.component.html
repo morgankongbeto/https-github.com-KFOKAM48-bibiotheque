@@ -1,0 +1,41 @@
+<div class="riwaq-table-wrap">
+  <table class="riwaq-table">
+    <thead>
+      <tr>
+        <th>{{ 'reservations.book' | t }}</th>
+        <th>{{ 'reservations.user' | t }}</th>
+        <th>{{ 'reservations.status' | t }}</th>
+        <th>{{ 'reservations.date' | t }}</th>
+        <th>{{ 'reservations.expiry' | t }}</th>
+        <th>{{ 'reservations.actions' | t }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let reservation of reservations">
+        <td><strong>{{ reservation.livreNom }}</strong></td>
+        <td>{{ reservation.adherentUsername }}</td>
+        <td>
+          <span class="badge-riwaq" [ngClass]="'badge-' + reservation.statut.toLowerCase()">
+            {{ reservation.statut }}
+          </span>
+        </td>
+        <td>{{ reservation.dateReservation | date:'dd/MM/yyyy HH:mm' }}</td>
+        <td>{{ reservation.dateExpiration | date:'dd/MM/yyyy HH:mm' }}</td>
+        <td>
+          <div class="table-actions">
+            <button class="btn-riwaq-outline" type="button" (click)="onView(reservation)">
+              {{ 'reservations.view' | t }}
+            </button>
+            <button *ngIf="canCancel(reservation)" class="btn-riwaq-danger" type="button" (click)="onCancel(reservation)">
+              {{ 'reservations.cancel' | t }}
+            </button>
+            <button class="btn-riwaq-outline" type="button" (click)="onDelete(reservation)"
+                    style="border-color: var(--danger); color: var(--danger);">
+              {{ 'reservations.delete' | t }}
+            </button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

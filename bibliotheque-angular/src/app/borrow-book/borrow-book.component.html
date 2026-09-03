@@ -1,0 +1,57 @@
+<div class="page-container">
+  <div class="page-header">
+    <h2>{{ 'borrow.title' | t }}</h2>
+    <p class="text-muted">{{ 'borrow.subtitle' | t }}</p>
+  </div>
+
+  <div *ngIf="actionMessage" class="riwaq-message riwaq-message-success">
+    {{ actionMessage }}
+  </div>
+
+  <div *ngIf="loading" class="riwaq-message riwaq-message-info">
+    <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+    {{ 'borrow.loading' | t }}
+  </div>
+
+  <div *ngIf="!loading && errorMessage" class="riwaq-message riwaq-message-danger">
+    <div>{{ errorMessage }}</div>
+    <button class="btn-riwaq-outline" style="margin-left:auto; padding:6px 14px; font-size:0.82rem;" type="button" (click)="getBooks()">
+      {{ 'books.retry' | t }}
+    </button>
+  </div>
+
+  <div *ngIf="!loading && !errorMessage && books.length === 0" class="riwaq-message riwaq-message-empty">
+    {{ 'borrow.empty' | t }}
+  </div>
+
+  <div *ngIf="!loading && !errorMessage && books.length > 0" class="riwaq-table-wrap">
+    <table class="riwaq-table">
+      <thead>
+        <tr>
+          <th>{{ 'books.id' | t }}</th>
+          <th>{{ 'books.name' | t }}</th>
+          <th>{{ 'books.author' | t }}</th>
+          <th>{{ 'books.genre' | t }}</th>
+          <th>{{ 'books.copies' | t }}</th>
+          <th>{{ 'books.actions' | t }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let book of books">
+          <td>{{ book.bookId }}</td>
+          <td><strong>{{ book.bookName }}</strong></td>
+          <td>{{ book.bookAuthor }}</td>
+          <td>{{ book.bookGenre }}</td>
+          <td>
+            <span class="badge-riwaq badge-honoree">{{ book.noOfCopies }}</span>
+          </td>
+          <td>
+            <button (click)="borrowBook(book.bookId)" class="btn-riwaq">
+              {{ 'borrow.submit' | t }}
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

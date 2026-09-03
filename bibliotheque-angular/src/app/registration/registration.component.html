@@ -1,0 +1,41 @@
+<div class="page-container page-enter">
+  <div class="page-header animate-fade-in-up">
+    <h2>{{ 'user.create.title' | t }}</h2>
+    <p class="text-muted">{{ 'user.create.subtitle' | t }}</p>
+  </div>
+
+  <div class="riwaq-card animate-fade-in-up delay-2" style="max-width: 600px;">
+    <form (ngSubmit)="onSubmit()" autocomplete="off">
+      <div class="form-group">
+        <label class="form-label" for="name">{{ 'user.fullName' | t }}</label>
+        <input type="text" class="form-control" id="name" [(ngModel)]="user.name" name="name"
+               [placeholder]="'user.fullName.ph' | t">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="username">{{ 'user.username' | t }}</label>
+        <input type="text" class="form-control" id="username" [(ngModel)]="user.username" name="username"
+               [placeholder]="'user.username.ph' | t">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">{{ 'user.password' | t }}</label>
+        <input type="password" class="form-control" id="password" [(ngModel)]="user.password" name="password"
+               [placeholder]="'user.password.ph' | t">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="role">{{ 'user.role' | t }}</label>
+        <select class="form-control" id="role" [(ngModel)]="user.role[0].roleName" name="role">
+          <option value="User">{{ 'user.role.user' | t }}</option>
+          <option value="Admin">{{ 'user.role.admin' | t }}</option>
+        </select>
+      </div>
+
+      <div class="d-flex gap-3" style="margin-top: 24px;">
+        <button class="btn-riwaq" type="submit">{{ 'user.create.submit' | t }}</button>
+        <button class="btn-riwaq-ghost" type="button" routerLink="/users">{{ 'book.cancel' | t }}</button>
+      </div>
+    </form>
+  </div>
+</div>

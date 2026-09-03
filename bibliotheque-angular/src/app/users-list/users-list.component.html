@@ -1,0 +1,64 @@
+<div class="page-container page-enter">
+  <div class="page-header animate-fade-in-up">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+      <div>
+        <h2>{{ 'users.title' | t }}</h2>
+        <p class="text-muted">{{ 'users.subtitle' | t }}</p>
+      </div>
+      <button class="btn-riwaq" routerLink="/register-user">
+        {{ 'users.add' | t }}
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="riwaq-message riwaq-message-info animate-fade-in">
+    <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+    {{ 'users.loading' | t }}
+  </div>
+
+  <div *ngIf="!loading && errorMessage" class="riwaq-message riwaq-message-danger animate-fade-in">
+    <div>{{ errorMessage }}</div>
+    <button class="btn-riwaq-outline" style="margin-left:auto; padding:6px 14px; font-size:0.82rem;" type="button" (click)="getUsers()">
+      {{ 'books.retry' | t }}
+    </button>
+  </div>
+
+  <div *ngIf="!loading && !errorMessage && users.length === 0" class="riwaq-message riwaq-message-empty animate-fade-in">
+    {{ 'users.empty' | t }}
+  </div>
+
+  <div *ngIf="!loading && !errorMessage && users.length > 0" class="riwaq-table-wrap animate-fade-in-up delay-2">
+    <table class="riwaq-table">
+      <thead>
+        <tr>
+          <th>{{ 'users.id' | t }}</th>
+          <th>{{ 'users.name' | t }}</th>
+          <th>{{ 'users.username' | t }}</th>
+          <th>{{ 'users.role' | t }}</th>
+          <th>{{ 'books.actions' | t }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users" class="animate-fade-in">
+          <td>{{ user.userId }}</td>
+          <td><strong>{{ user.name }}</strong></td>
+          <td>{{ user.username }}</td>
+          <td>
+            <span class="badge-riwaq" [class.badge-honoree]="user.role[0].roleName === 'Admin'"
+                  [class.badge-disponible]="user.role[0].roleName === 'User'">
+              {{ user.role[0].roleName }}
+            </span>
+          </td>
+          <td>
+            <div class="table-actions">
+              <button *ngIf="user.role[0].roleName === 'User'" (click)="userDetails(user.userId)" class="btn-riwaq-outline">
+                {{ 'users.history' | t }}
+              </button>
+              <button (click)="updateUser(user.userId)" class="btn-riwaq-outline">{{ 'users.edit' | t }}</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,54 @@
+<div class="hero-section">
+  <div class="hero-bg">
+    <div class="hero-overlay"></div>
+  </div>
+
+  <div class="hero-content animate-fade-in">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <i-lucide name="map-pin" [size]="14"></i-lucide>
+        {{ 'home.badge' | t }}
+      </div>
+
+      <h1 class="hero-title animate-slide-up">
+        {{ 'home.title1' | t }}<br>
+        <em>{{ 'home.title2' | t }}</em><br>
+        {{ 'home.title3' | t }}
+      </h1>
+
+      <p class="hero-subtitle animate-slide-up" style="animation-delay: 0.1s">
+        {{ 'home.subtitle' | t }}
+      </p>
+
+      <div class="hero-actions animate-slide-up" style="animation-delay: 0.2s">
+        <a routerLink="/login" class="btn-riwaq btn-riwaq-lg">
+          <i-lucide name="log-in" [size]="20"></i-lucide>
+          {{ 'home.cta.login' | t }}
+        </a>
+        <a routerLink="/books" class="btn-riwaq btn-riwaq-lg btn-riwaq-outline">
+          <i-lucide name="book-open" [size]="20"></i-lucide>
+          {{ 'home.cta.catalog' | t }}
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-right animate-fade-in" style="animation-delay: 0.3s">
+      <div class="visual-card">
+        <div class="visual-main">
+          <div class="visual-arabic">KGT</div>
+          <p class="visual-label">{{ 'home.visual.label' | t }}</p>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-value">{{ 'home.stat1.value' | t }}</div>
+          <div class="stat-label">{{ 'home.stat1.label' | t }}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">{{ 'home.stat2.value' | t }}</div>
+          <div class="stat-label">{{ 'home.stat2.label' | t }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

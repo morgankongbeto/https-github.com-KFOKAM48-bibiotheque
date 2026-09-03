@@ -1,0 +1,39 @@
+<section class="riwaq-card reservation-section">
+  <h3>{{ 'reservations.create' | t }}</h3>
+
+  <div *ngIf="message" class="riwaq-message riwaq-message-warning" role="alert">
+    {{ message }}
+  </div>
+
+  <form (ngSubmit)="onSubmit()" autocomplete="off">
+    <div class="row g-3 align-items-end">
+      <div class="col-md-5">
+        <label class="form-label" for="livreId">{{ 'reservations.book' | t }}</label>
+        <select class="form-control" id="livreId" name="livreId" [(ngModel)]="livreId">
+          <option [ngValue]="null">{{ 'reservations.book.select' | t }}</option>
+          <option *ngFor="let book of books" [ngValue]="book.bookId">
+            {{ book.bookName }} — {{ book.bookAuthor }} ({{ book.noOfCopies }} {{ 'books.copies' | t }})
+          </option>
+        </select>
+      </div>
+
+      <div class="col-md-5">
+        <label class="form-label" for="adherentId">{{ 'reservations.user' | t }}</label>
+        <select class="form-control" id="adherentId" name="adherentId" [(ngModel)]="adherentId">
+          <option [ngValue]="null">{{ 'reservations.user.select' | t }}</option>
+          <option *ngFor="let user of users" [ngValue]="user.userId">
+            {{ user.name }} — {{ user.username }}
+          </option>
+        </select>
+      </div>
+
+      <div class="col-md-2 d-grid">
+        <button class="btn-riwaq" type="submit"
+                [disabled]="loading || livreId === null || adherentId === null">
+          <span *ngIf="loading" class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+          {{ 'reservations.submit' | t }}
+        </button>
+      </div>
+    </div>
+  </form>
+</section>

@@ -1,0 +1,62 @@
+/* ── Responsive mobile cards ────────────────────────────── */
+@media (max-width: 768px) {
+  .riwaq-table-wrap {
+    overflow-x: visible;
+    border-radius: var(--radius);
+  }
+
+  .riwaq-table {
+    border: 0;
+    background: transparent;
+  }
+
+  .riwaq-table thead {
+    display: none;
+  }
+
+  .riwaq-table tbody,
+  .riwaq-table tr,
+  .riwaq-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .riwaq-table tr {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    padding: 14px 16px;
+  }
+
+  .riwaq-table td {
+    align-items: flex-start;
+    border: 0;
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    padding: 6px 0;
+    text-align: right;
+  }
+
+  .riwaq-table td::before {
+    color: var(--text-secondary);
+    content: attr(data-label);
+    flex: 0 0 44%;
+    font-weight: 600;
+    text-align: left;
+    font-size: 0.82rem;
+  }
+
+  .table-actions {
+    width: 100%;
+  }
+
+  .table-actions .btn-riwaq,
+  .table-actions .btn-riwaq-outline,
+  .table-actions .btn-riwaq-danger {
+    flex: 1 1 100%;
+    width: 100%;
+    justify-content: center;
+  }
+}

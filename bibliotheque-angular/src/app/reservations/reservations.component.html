@@ -1,0 +1,137 @@
+<div class="page-container">
+  <div class="page-header">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+      <div>
+        <h2>{{ 'reservations.title' | t }}</h2>
+        <p class="text-muted">{{ 'reservations.subtitle' | t }}</p>
+      </div>
+      <div class="filter-box">
+        <label class="form-label" for="statut">{{ 'reservations.filter' | t }}</label>
+        <select class="form-control" id="statut" name="statut" [(ngModel)]="selectedStatus" (change)="onFilterChange()">
+          <option *ngFor="let status of statusOptions" [ngValue]="status">{{ status }}</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <app-reservation-form
+    [books]="books"
+    [users]="users"
+    [loading]="saving"
+    [message]="formMessage"
+    (createReservation)="createReservation($event)">
+  </app-reservation-form>
+
+  <div *ngIf="successMessage" class="riwaq-message riwaq-message-success" role="status">
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="loading" class="riwaq-message riwaq-message-info" role="status">
+    <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+    {{ 'reservations.loading' | t }}
+  </div>
+
+  <div *ngIf="!loading && errorMessage" class="riwaq-message riwaq-message-danger" role="alert">
+    <div>{{ errorMessage }}</div>
+    <button class="btn-riwaq-outline" style="margin-left:auto; padding:6px 14px; font-size:0.82rem;" type="button" (click)="loadData()">
+      {{ 'books.retry' | t }}
+    </button>
+  </div>
+
+  <div *ngIf="!loading && !errorMessage && reservations.length === 0" class="riwaq-message riwaq-message-empty" role="status">
+    {{ 'reservations.empty' | t }}
+  </div>
+
+  <app-reservations-list
+    *ngIf="!loading && !errorMessage && reservations.length > 0"
+    [reservations]="reservations"
+    (viewReservation)="viewReservation($event)"
+    (deleteReservation)="deleteReservation($event)"
+    (cancelReservation)="cancelReservation($event)">
+  </app-reservations-list>
+
+  <!-- Detail modal -->
+  <div *ngIf="selectedReservation" class="riwaq-modal-backdrop" (click)="closeDetailsModal()"></div>
+  <div *ngIf="selectedReservation" class="riwaq-modal" role="dialog" aria-modal="true" aria-labelledby="reservationDetailsTitle">
+    <div class="riwaq-modal-content">
+      <h3 id="reservationDetailsTitle">{{ 'reservations.detail.title' | t }}</h3>
+      <dl class="reservation-details">
+        <div>
+          <dt>{{ 'reservations.book' | t }}</dt>
+          <dd>{{ selectedReservation.livreNom }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'reservations.user' | t }}</dt>
+          <dd>{{ selectedReservation.adherentUsername }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'reservations.status' | t }}</dt>
+          <dd>
+            <span class="badge-riwaq" [ngClass]="'badge-' + selectedReservation.statut.toLowerCase()">
+              {{ selectedReservation.statut }}
+            </span>
+          </dd>
+        </div>
+        <div>
+          <dt>{{ 'reservations.date' | t }}</dt>
+          <dd>{{ selectedReservation.dateReservation | date:'dd/MM/yyyy HH:mm' }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'reservations.expiry' | t }}</dt>
+          <dd>{{ selectedReservation.dateExpiration | date:'dd/MM/yyyy HH:mm' }}</dd>
+        </div>
+      </dl>
+      <div class="riwaq-modal-actions">
+        <button class="btn-riwaq" type="button" (click)="closeDetailsModal()">
+          {{ 'reservations.detail.close' | t }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cancel modal -->
+  <div *ngIf="reservationToCancel" class="riwaq-modal-backdrop" (click)="closeCancelModal()"></div>
+  <div *ngIf="reservationToCancel" class="riwaq-modal" role="dialog" aria-modal="true" aria-labelledby="cancelReservationTitle">
+    <div class="riwaq-modal-content">
+      <h3 id="cancelReservationTitle">{{ 'reservations.cancel.title' | t }}</h3>
+      <p>
+        {{ 'reservations.cancel.confirm' | t }}
+        <strong>{{ reservationToCancel.livreNom }}</strong>
+        {{ 'reservations.cancel.for' | t }}
+        <strong>{{ reservationToCancel.adherentUsername }}</strong> ?
+      </p>
+      <div class="riwaq-modal-actions">
+        <button class="btn-riwaq-ghost" type="button" (click)="closeCancelModal()" [disabled]="cancelling">
+          {{ 'reservations.cancel.keep' | t }}
+        </button>
+        <button class="btn-riwaq-danger" type="button" (click)="confirmCancelReservation()" [disabled]="cancelling">
+          <span *ngIf="cancelling" class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+          {{ 'reservations.cancel.yes' | t }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete modal -->
+  <div *ngIf="reservationToDelete" class="riwaq-modal-backdrop" (click)="closeDeleteModal()"></div>
+  <div *ngIf="reservationToDelete" class="riwaq-modal" role="dialog" aria-modal="true" aria-labelledby="deleteReservationTitle">
+    <div class="riwaq-modal-content">
+      <h3 id="deleteReservationTitle">{{ 'reservations.delete.title' | t }}</h3>
+      <p>
+        {{ 'reservations.delete.confirm' | t }}
+        <strong>{{ reservationToDelete.livreNom }}</strong>
+        {{ 'reservations.cancel.for' | t }}
+        <strong>{{ reservationToDelete.adherentUsername }}</strong> ?
+      </p>
+      <div class="riwaq-modal-actions">
+        <button class="btn-riwaq-ghost" type="button" (click)="closeDeleteModal()" [disabled]="deleting">
+          {{ 'reservations.cancel.keep' | t }}
+        </button>
+        <button class="btn-riwaq-danger" type="button" (click)="confirmDeleteReservation()" [disabled]="deleting">
+          <span *ngIf="deleting" class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+          {{ 'reservations.delete.yes' | t }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

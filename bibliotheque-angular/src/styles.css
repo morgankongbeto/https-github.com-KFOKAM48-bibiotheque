@@ -1,0 +1,796 @@
+/* ═══════════════════════════════════════════════════════════
+   KGT Library – Global Theme
+   ═══════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ── Dark Theme (default) ──────────────────────────────── */
+:root,
+[data-theme="dark"] {
+  --bg-body:        #1a1a1b;
+  --bg-surface:     #252525;
+  --bg-card:        #2e2e2e;
+  --bg-elevated:    #363636;
+  --bg-input:       #1e1e1e;
+
+  --accent:         #c67a3c;
+  --accent-hover:   #d4894a;
+  --accent-muted:   rgba(198, 122, 60, 0.15);
+  --accent-glow:    rgba(198, 122, 60, 0.25);
+
+  --text-primary:   #f5f0e8;
+  --text-secondary: #a09888;
+  --text-muted:     #706858;
+  --text-on-accent: #1a1a1b;
+
+  --border:         #3a3a3a;
+  --border-light:   #4a4a4a;
+
+  --success:        #5a9a6a;
+  --success-bg:     rgba(90, 154, 106, 0.12);
+  --danger:         #c45a5a;
+  --danger-bg:      rgba(196, 90, 90, 0.12);
+  --info:           #5a8ab5;
+  --info-bg:        rgba(90, 138, 181, 0.12);
+  --warning:        #c9a84c;
+  --warning-bg:     rgba(201, 168, 76, 0.12);
+
+  --shadow:         0 4px 24px rgba(0, 0, 0, 0.3);
+  --shadow-lg:      0 8px 40px rgba(0, 0, 0, 0.45);
+
+  --header-bg:      rgba(26, 26, 27, 0.92);
+  --scrollbar-track:#1a1a1b;
+}
+
+/* ── Light Theme ───────────────────────────────────────── */
+[data-theme="light"] {
+  --bg-body:        #f8f5f0;
+  --bg-surface:     #ffffff;
+  --bg-card:        #f2efe9;
+  --bg-elevated:    #eae6de;
+  --bg-input:       #f5f2ec;
+
+  --accent:         #b56a2e;
+  --accent-hover:   #a05c24;
+  --accent-muted:   rgba(181, 106, 46, 0.12);
+  --accent-glow:    rgba(181, 106, 46, 0.2);
+
+  --text-primary:   #2a2520;
+  --text-secondary: #6b6054;
+  --text-muted:     #9a8e80;
+  --text-on-accent: #ffffff;
+
+  --border:         #ddd6ca;
+  --border-light:   #c9c1b4;
+
+  --success:        #3d8a52;
+  --success-bg:     rgba(61, 138, 82, 0.1);
+  --danger:         #b54444;
+  --danger-bg:      rgba(181, 68, 68, 0.1);
+  --info:           #3a7ab5;
+  --info-bg:        rgba(58, 122, 181, 0.1);
+  --warning:        #a08830;
+  --warning-bg:     rgba(160, 136, 48, 0.1);
+
+  --shadow:         0 4px 24px rgba(0, 0, 0, 0.08);
+  --shadow-lg:      0 8px 40px rgba(0, 0, 0, 0.12);
+
+  --header-bg:      rgba(248, 245, 240, 0.92);
+  --scrollbar-track:#f8f5f0;
+}
+
+/* ── Shared Variables ──────────────────────────────────── */
+:root {
+  --radius-sm:      6px;
+  --radius:         10px;
+  --radius-lg:      16px;
+  --radius-xl:      24px;
+
+  --font-display:   'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body:      'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --transition:     0.2s ease;
+  --transition-theme: 0.35s ease;
+}
+
+/* ── Reset & Base ──────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-body);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--transition-theme), color var(--transition-theme);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+/* ── Fix: buttons with accent bg need light text ──────── */
+a.btn-riwaq,
+a.btn-riwaq:hover,
+a.btn-riwaq:active,
+a.btn-riwaq:focus,
+a.btn-riwaq:visited,
+a.btn-riwaq-lg,
+a.btn-riwaq-sm,
+a.btn-riwaq-lg:hover,
+a.btn-riwaq-sm:hover {
+  color: var(--text-on-accent) !important;
+}
+a.btn-riwaq-outline,
+a.btn-riwaq-outline:hover,
+a.btn-riwaq-outline:active,
+a.btn-riwaq-outline:focus,
+a.btn-riwaq-outline:visited {
+  color: var(--accent) !important;
+}
+a.btn-riwaq-danger,
+a.btn-riwaq-danger:hover {
+  color: #fff !important;
+}
+a.btn-riwaq-ghost,
+a.btn-riwaq-ghost:hover {
+  color: var(--text-secondary) !important;
+}
+
+/* ── Typography ────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.25;
+  margin-bottom: 0.5em;
+}
+
+h1 { font-size: 2.4rem; }
+h2 { font-size: 1.9rem; }
+h3 { font-size: 1.45rem; }
+h4 { font-size: 1.2rem; }
+
+.text-muted {
+  color: var(--text-secondary) !important;
+}
+
+.text-accent {
+  color: var(--accent) !important;
+}
+
+.font-serif {
+  font-family: var(--font-display);
+}
+
+.font-italic {
+  font-style: italic;
+}
+
+/* ── Page Layout ───────────────────────────────────────── */
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+}
+
+.page-header {
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-header h2 {
+  margin-bottom: 4px;
+}
+
+.page-header p {
+  color: var(--text-secondary);
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* ── Cards ─────────────────────────────────────────────── */
+.riwaq-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-bottom: 20px;
+  transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition-theme);
+}
+
+.riwaq-card:hover {
+  border-color: var(--border-light);
+}
+
+.riwaq-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.riwaq-card-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+/* ── Buttons ───────────────────────────────────────────── */
+.btn-riwaq {
+  background: var(--accent);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 10px 22px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-riwaq:hover {
+  background: var(--accent-hover);
+  color: var(--text-on-accent);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px var(--accent-glow);
+}
+
+.btn-riwaq:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-riwaq-outline {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 10px 22px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-riwaq-outline:hover {
+  background: var(--accent-muted);
+  color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-riwaq-danger {
+  background: var(--danger);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 10px 22px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-riwaq-danger:hover {
+  background: #d46a6a;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-riwaq-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 22px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-riwaq-ghost:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border-color: var(--border-light);
+}
+
+/* ── Forms ─────────────────────────────────────────────── */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-label {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+}
+
+.form-control,
+.form-select {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 10px 14px;
+  width: 100%;
+  transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition-theme);
+  outline: none;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-muted);
+}
+
+.form-control::placeholder {
+  color: var(--text-muted);
+}
+
+.form-select option {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.form-text {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+
+/* ── Tables ────────────────────────────────────────────── */
+.riwaq-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  transition: background-color var(--transition-theme);
+}
+
+.riwaq-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text-primary);
+}
+
+.riwaq-table thead {
+  background: var(--bg-card);
+}
+
+.riwaq-table th {
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.riwaq-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  font-size: 0.92rem;
+}
+
+.riwaq-table tbody tr {
+  transition: background var(--transition);
+}
+
+.riwaq-table tbody tr:hover {
+  background: var(--bg-card);
+}
+
+.riwaq-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.table-actions .btn-riwaq,
+.table-actions .btn-riwaq-outline,
+.table-actions .btn-riwaq-danger {
+  padding: 6px 14px;
+  font-size: 0.82rem;
+}
+
+/* ── Badges / Statut ───────────────────────────────────── */
+.badge-riwaq {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.badge-en_attente   { background: var(--accent-muted); color: var(--accent); }
+.badge-disponible   { background: var(--info-bg); color: var(--info); }
+.badge-annulee      { background: rgba(112, 104, 88, 0.2); color: var(--text-secondary); }
+.badge-expiree      { background: var(--danger-bg); color: var(--danger); }
+.badge-honoree      { background: var(--success-bg); color: var(--success); }
+
+/* ── Messages ──────────────────────────────────────────── */
+.riwaq-message {
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.riwaq-message-success {
+  background: var(--success-bg);
+  border: 1px solid rgba(90, 154, 106, 0.25);
+  color: var(--success);
+}
+
+.riwaq-message-info {
+  background: var(--info-bg);
+  border: 1px solid rgba(90, 138, 181, 0.25);
+  color: var(--info);
+}
+
+.riwaq-message-danger {
+  background: var(--danger-bg);
+  border: 1px solid rgba(196, 90, 90, 0.25);
+  color: var(--danger);
+}
+
+.riwaq-message-warning {
+  background: var(--warning-bg);
+  border: 1px solid rgba(201, 168, 76, 0.25);
+  color: var(--warning);
+}
+
+.riwaq-message-empty {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  text-align: center;
+  justify-content: center;
+}
+
+/* ── Modals ────────────────────────────────────────────── */
+.riwaq-modal-backdrop {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  bottom: 0;
+  left: 0;
+  position: fixed;
+  right: 0;
+  top: 0;
+  z-index: 1040;
+  animation: fadeIn 0.2s ease;
+}
+
+.riwaq-modal {
+  align-items: center;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  left: 0;
+  padding: 20px;
+  position: fixed;
+  right: 0;
+  top: 0;
+  z-index: 1050;
+  animation: fadeIn 0.2s ease;
+}
+
+.riwaq-modal-content {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  color: var(--text-primary);
+  max-width: 540px;
+  padding: 28px;
+  width: 100%;
+  animation: slideUp 0.3s ease;
+}
+
+.riwaq-modal-content h3 {
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+}
+
+.riwaq-modal-content p {
+  color: var(--text-secondary);
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+.riwaq-modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 22px;
+}
+
+/* ── Spinner ───────────────────────────────────────────── */
+.spinner-border {
+  border-width: 3px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════════════════════════ */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.5; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ── Animation utility classes ─────────────────────────── */
+.animate-fade-in {
+  animation: fadeIn 0.4s ease both;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease both;
+}
+
+.animate-fade-in-down {
+  animation: fadeInDown 0.4s ease both;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s ease both;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.5s ease both;
+}
+
+/* Staggered animation delays */
+.delay-1 { animation-delay: 0.05s; }
+.delay-2 { animation-delay: 0.1s; }
+.delay-3 { animation-delay: 0.15s; }
+.delay-4 { animation-delay: 0.2s; }
+.delay-5 { animation-delay: 0.25s; }
+.delay-6 { animation-delay: 0.3s; }
+
+/* ── Page transition wrapper ───────────────────────────── */
+.page-enter {
+  animation: fadeInUp 0.35s ease both;
+}
+
+/* ── Hover lift effect ─────────────────────────────────── */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+/* ── Theme transition for elements ─────────────────────── */
+.theme-transition {
+  transition: background-color var(--transition-theme),
+              color var(--transition-theme),
+              border-color var(--transition-theme),
+              box-shadow var(--transition-theme);
+}
+
+/* ── Responsive ────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .page-container {
+    padding: 20px 16px 36px;
+  }
+
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.2rem; }
+
+  .riwaq-table th,
+  .riwaq-table td {
+    padding: 10px 12px;
+  }
+
+  .riwaq-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .riwaq-modal-actions .btn-riwaq,
+  .riwaq-modal-actions .btn-riwaq-outline,
+  .riwaq-modal-actions .btn-riwaq-ghost {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-light);
+}
+
+/* ── Selection ─────────────────────────────────────────── */
+::selection {
+  background: var(--accent-muted);
+  color: var(--accent);
+}
+
+/* ── Button Sizes ─────────────────────────────────────── */
+.btn-riwaq-sm {
+  padding: 6px 16px;
+  font-size: 0.82rem;
+}
+
+.btn-riwaq-lg {
+  padding: 14px 32px;
+  font-size: 1rem;
+}
+
+.btn-riwaq-block {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ── Form Hint ─────────────────────────────────────────── */
+.form-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  margin-top: 6px;
+}
+
+/* ── Login Page Extras ─────────────────────────────────── */
+.login-footer {
+  text-align: center;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.login-brand-text {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.login-brand-sub {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ── Backend Offline Banner ─────────────────────────────── */
+.riwaq-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.riwaq-banner-danger {
+  background: var(--danger-bg);
+  border-bottom: 1px solid rgba(196, 90, 90, 0.25);
+  color: var(--danger);
+}

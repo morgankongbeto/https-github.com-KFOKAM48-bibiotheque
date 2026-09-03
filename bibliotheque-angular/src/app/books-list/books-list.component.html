@@ -1,0 +1,65 @@
+<div class="page-container page-enter">
+  <div class="page-header animate-fade-in-up">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+      <div>
+        <h2>{{ 'books.title' | t }}</h2>
+        <p class="text-muted">{{ 'books.subtitle' | t }}</p>
+      </div>
+      <button class="btn-riwaq" routerLink="/create-book">
+        {{ 'books.add' | t }}
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="riwaq-message riwaq-message-info animate-fade-in">
+    <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+    {{ 'books.loading' | t }}
+  </div>
+
+  <div *ngIf="!loading && errorMessage" class="riwaq-message riwaq-message-danger animate-fade-in">
+    <div>{{ errorMessage }}</div>
+    <button class="btn-riwaq-outline" style="margin-left:auto; padding:6px 14px; font-size:0.82rem;" type="button" (click)="getBooks()">
+      {{ 'books.retry' | t }}
+    </button>
+  </div>
+
+  <div *ngIf="!loading && !errorMessage && books.length === 0" class="riwaq-message riwaq-message-empty animate-fade-in">
+    {{ 'books.empty' | t }}
+  </div>
+
+  <div *ngIf="!loading && !errorMessage && books.length > 0" class="riwaq-table-wrap animate-fade-in-up delay-2">
+    <table class="riwaq-table">
+      <thead>
+        <tr>
+          <th>{{ 'books.id' | t }}</th>
+          <th>{{ 'books.name' | t }}</th>
+          <th>{{ 'books.author' | t }}</th>
+          <th>{{ 'books.genre' | t }}</th>
+          <th>{{ 'books.copies' | t }}</th>
+          <th>{{ 'books.actions' | t }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let book of books" class="animate-fade-in">
+          <td>{{ book.bookId }}</td>
+          <td><strong>{{ book.bookName }}</strong></td>
+          <td>{{ book.bookAuthor }}</td>
+          <td>{{ book.bookGenre }}</td>
+          <td>
+            <span class="badge-riwaq" [class.badge-expiree]="book.noOfCopies === 0"
+                  [class.badge-honoree]="book.noOfCopies > 0">
+              {{ book.noOfCopies }}
+            </span>
+          </td>
+          <td>
+            <div class="table-actions">
+              <button (click)="bookDetails(book.bookId)" class="btn-riwaq-outline">{{ 'books.view' | t }}</button>
+              <button (click)="updateBook(book.bookId)" class="btn-riwaq-outline">{{ 'books.edit' | t }}</button>
+              <button (click)="deleteBook(book.bookId)" class="btn-riwaq-danger">{{ 'books.delete' | t }}</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

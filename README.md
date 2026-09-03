@@ -1,21 +1,31 @@
 # Bibliotheque
 
-Application full-stack de gestion de bibliotheque.
+Application full-stack de gestion de bibliotheque-café.
 
-Backend Spring Boot expose une API REST securisee par JWT. Frontend Angular consomme cette API. La base de donnees est PostgreSQL et se lance dans Docker.
+Backend Spring Boot expose une API REST securisee par JWT. Deux frontends consomment cette API : **Angular** (original) et **React** (nouveau, feature-based avec Tailwind CSS). La base de donnees est PostgreSQL et se lance dans Docker.
 
 ## Technologies
 
+### Backend
 - Java, Spring Boot 2.4.5
 - Spring Web, Spring Security, Spring Data JPA
 - Hibernate
 - PostgreSQL 16 avec Docker Compose
-- JWT
-- BCrypt
+- JWT / BCrypt
 - Swagger / OpenAPI avec springdoc
+
+### Frontend Angular (`bibliotheque-angular/`)
 - Angular 14
 - Bootstrap
-- Maven Wrapper
+- Angular CLI
+
+### Frontend React (`bibliotheque-react/`)
+- React 19 + TypeScript 6 + Vite 8
+- Tailwind CSS 4
+- React Router v7
+- Axios
+- Lucide React (icônes)
+- Architecture feature-based
 
 ## Prerequis
 
@@ -37,46 +47,48 @@ Le projet a ete verifie avec Java 21 apres mise a jour de Lombok.
 ```text
 bibliotheque/
 ├── docker-compose.yml
-├── bibliotheque-backend/
+├── bibliotheque-backend/           # API Spring Boot
 │   ├── pom.xml
 │   ├── mvnw
 │   └── src/main/
 │       ├── java/com/ibizabroker/bibliotheque/
 │       │   ├── BibliothequeApplication.java
 │       │   ├── configuration/
-│       │   │   ├── CorsConfiguration.java
-│       │   │   ├── JwtAuthenticationEntryPoint.java
-│       │   │   ├── JwtRequestFilter.java
-│       │   │   ├── OpenApiConfiguration.java
-│       │   │   └── WebSecurityConfiguration.java
 │       │   ├── controller/
-│       │   │   ├── AdminController.java
-│       │   │   ├── BooksController.java
-│       │   │   ├── BorrowController.java
-│       │   │   └── JwtController.java
 │       │   ├── dao/
-│       │   │   ├── BooksRepository.java
-│       │   │   ├── BorrowRepository.java
-│       │   │   └── UsersRepository.java
 │       │   ├── entity/
-│       │   │   ├── Books.java
-│       │   │   ├── Borrow.java
-│       │   │   ├── JwtRequest.java
-│       │   │   ├── JwtResponse.java
-│       │   │   ├── Role.java
-│       │   │   └── Users.java
 │       │   ├── exceptions/
 │       │   ├── service/
 │       │   └── util/
 │       └── resources/application.properties
-└── bibliotheque-frontend/
+├── bibliotheque-angular/           # Frontend Angular (npm start)
+│   ├── package.json
+│   ├── angular.json
+│   └── src/app/
+│       ├── _auth/
+│       ├── _model/
+│       ├── _service/
+│       └── composants Angular
+└── bibliotheque-react/             # Frontend React (npm run dev)
     ├── package.json
-    ├── angular.json
-    └── src/app/
-        ├── _auth/
-        ├── _model/
-        ├── _service/
-        └── composants Angular
+    ├── vite.config.ts
+    └── src/
+        ├── main.tsx
+        ├── App.tsx
+        ├── index.css               # Tailwind CSS
+        ├── contexts/               # Auth, Theme, I18n, BackendStatus
+        ├── locales/                # fr.ts, en.ts (fichiers de langue)
+        ├── shared/
+        │   ├── api/client.ts       # Client Axios
+        │   ├── types/index.ts      # Types partagés
+        │   └── components/         # Header, Footer, Layout, ProtectedRoute
+        └── features/
+            ├── auth/pages/         # Login, Logout, Forbidden
+            ├── home/pages/         # Home
+            ├── books/              # api/ + pages/
+            ├── users/              # api/ + pages/
+            ├── borrow/             # api/ + pages/
+            └── reservations/       # api/ + pages/
 ```
 
 ## Configuration Base De Donnees
@@ -125,11 +137,7 @@ Tester la connexion:
 psql -h localhost -p 5432 -U bibliotheque -d bibliotheque
 ```
 
-Mot de passe:
-
-```text
-bibliotheque
-```
+Mot de passe: `bibliotheque`
 
 Lister les tables:
 
@@ -161,33 +169,31 @@ Tomcat started on port(s): 8080
 Started BibliothequeApplication
 ```
 
-API backend:
+API backend: `http://localhost:8080`
 
-```text
-http://localhost:8080
-```
-
-### 3. Demarrer Le Frontend
+### 3. Demarrer Le Frontend Angular
 
 Dans un autre terminal:
 
 ```bash
-cd ~/bibiotheque/bibliotheque-frontend
+cd ~/bibiotheque/bibliotheque-angular
 npm install
 npm start
 ```
 
-Interface utilisateur:
+Interface: `http://localhost:4200`
 
-```text
-http://localhost:4200
+### 4. Demarrer Le Frontend React
+
+Dans un autre terminal:
+
+```bash
+cd ~/bibiotheque/bibliotheque-react
+npm install
+npm run dev
 ```
 
-Le frontend appelle le backend sur:
-
-```text
-http://localhost:8080
-```
+Interface: `http://localhost:5173`
 
 ## Compte Admin De Test
 
@@ -252,30 +258,13 @@ SELECT * FROM user_role;
 
 Swagger est disponible quand le backend tourne.
 
-Interface Swagger:
-
-```text
-http://localhost:8080/swagger-ui/index.html
-```
-
-Specification OpenAPI:
-
-```text
-http://localhost:8080/v3/api-docs
-```
+- Interface Swagger: `http://localhost:8080/swagger-ui/index.html`
+- Specification OpenAPI: `http://localhost:8080/v3/api-docs`
 
 Authentification dans Swagger:
 
 1. Ouvrir `POST /authenticate`.
-2. Envoyer:
-
-```json
-{
-  "username": "admin",
-  "password": "Admin123"
-}
-```
-
+2. Envoyer `{"username": "admin", "password": "Admin123"}`.
 3. Copier la valeur `jwtToken`.
 4. Cliquer sur `Authorize`.
 5. Coller la valeur du token dans Swagger.
@@ -306,17 +295,6 @@ Base: `/admin/books`
 | PUT | `/admin/books/{id}` | Admin | Modifier un livre |
 | DELETE | `/admin/books/{id}` | Admin | Supprimer un livre |
 
-Exemple:
-
-```json
-{
-  "bookName": "Le Petit Prince",
-  "bookAuthor": "Antoine de Saint-Exupery",
-  "bookGenre": "Conte",
-  "noOfCopies": 5
-}
-```
-
 ### Utilisateurs
 
 Base: `/admin/users`
@@ -327,21 +305,6 @@ Base: `/admin/users`
 | GET | `/admin/users/{id}` | Admin | Voir un utilisateur |
 | POST | `/admin/users` | authentifie | Creer un utilisateur |
 | PUT | `/admin/users/{id}` | Admin | Modifier un utilisateur |
-
-Exemple:
-
-```json
-{
-  "username": "marie",
-  "name": "Marie Dupont",
-  "password": "Motdepasse123",
-  "role": [
-    {
-      "roleName": "User"
-    }
-  ]
-}
-```
 
 ### Emprunts
 
@@ -355,29 +318,17 @@ Base: `/borrow`
 | POST | `/borrow` | Emprunter un livre |
 | PUT | `/borrow` | Rendre un livre |
 
-Exemple:
+### Reservations
 
-```json
-{
-  "bookId": 1,
-  "userId": 1
-}
-```
+Base: `/reservations`
 
-## Parcours D'une Creation De Livre
+| Methode | URL | Description |
+|---|---|---|
+| POST | `/reservations` | Créer une reservation |
+| GET | `/reservations` | Lister les reservations |
+| GET | `/reservations/user/{id}` | Reservations d'un utilisateur |
 
-1. L'utilisateur remplit le formulaire dans `create-book.component.html`.
-2. `create-book.component.ts` appelle `booksService.createBook(this.book)`.
-3. `books.service.ts` envoie un `POST http://localhost:8080/admin/books`.
-4. `auth.interceptor.ts` ajoute `Authorization: Bearer <token>`.
-5. `CorsConfiguration.java` autorise l'appel depuis Angular.
-6. `JwtRequestFilter.java` lit et valide le token.
-7. `WebSecurityConfiguration.java` applique les regles de securite.
-8. `BooksController.java` recoit le JSON avec `@RequestBody`.
-9. `BooksRepository.java` sauvegarde avec Spring Data JPA.
-10. `Books.java` represente la table `books`.
-11. Hibernate execute l'`INSERT` dans PostgreSQL.
-12. Angular redirige vers la liste des livres.
+Statuts: `EN_ATTENTE`, `DISPONIBLE`, `ANNULEE`, `EXPIREE`, `HONOREE`
 
 ## Tests Rapides
 
@@ -396,47 +347,39 @@ curl -X POST http://localhost:8080/authenticate \
   -d '{"username":"admin","password":"Admin123"}'
 ```
 
-Compiler le frontend en mode developpement:
+Compiler le frontend Angular:
 
 ```bash
-cd ~/bibiotheque/bibliotheque-frontend
+cd ~/bibiotheque/bibliotheque-angular
 npx ng build --configuration development
+```
+
+Compiler le frontend React:
+
+```bash
+cd ~/bibiotheque/bibliotheque-react
+npm run build
 ```
 
 ## Problemes Frequents
 
 ### Port 5432 deja utilise
 
-Verifier:
-
 ```bash
 sudo lsof -i :5432
-```
-
-Si PostgreSQL local occupe le port:
-
-```bash
 sudo systemctl stop postgresql
 sudo docker compose up -d
 ```
 
 ### Port 8080 deja utilise
 
-Verifier:
-
 ```bash
 sudo lsof -i :8080
 ```
 
-Arreter le service qui occupe le port, par exemple:
-
-```bash
-sudo docker stop adminer_ui
-```
-
 ### `\dt` ne montre aucune table
 
-La base existe, mais le backend n'a pas encore demarre avec succes. Lancer:
+Le backend n'a pas encore demarre avec succes. Lancer:
 
 ```bash
 cd ~/bibiotheque/bibliotheque-backend
@@ -457,25 +400,17 @@ SET password = '$2b$10$JpP/46Msff403U3TRcsLz.ydF3XiPl.750J3Jjx22//M0hyqlFFRa'
 WHERE username = 'admin';
 ```
 
-### Build frontend production et Google Fonts
-
-Le build production peut echouer si Angular tente de recuperer Google Fonts sans acces Internet. Pour verifier localement, utiliser:
-
-```bash
-npx ng build --configuration development
-```
-
 ## Git
 
 Cycle recommande:
 
 ```bash
-git switch -c feat/documentation-projet
+git switch -c feat/nom-feature
 git status
 git diff
-git add README.md
-git commit -m "docs: documenter le demarrage du projet"
-git push -u origin feat/documentation-projet
+git add .
+git commit -m "feat: description du changement"
+git push -u origin feat/nom-feature
 ```
 
 Ne pas commiter:

@@ -1,0 +1,52 @@
+<div class="page-container">
+  <div class="page-header">
+    <h2>{{ 'return.title' | t }}</h2>
+    <p class="text-muted">{{ 'return.subtitle' | t }}</p>
+  </div>
+
+  <div *ngIf="loading" class="riwaq-message riwaq-message-info">
+    <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+    {{ 'return.loading' | t }}
+  </div>
+
+  <div *ngIf="!loading && errorMessage" class="riwaq-message riwaq-message-danger">
+    <div>{{ errorMessage }}</div>
+    <button class="btn-riwaq-outline" style="margin-left:auto; padding:6px 14px; font-size:0.82rem;" type="button" (click)="loadData()">
+      {{ 'books.retry' | t }}
+    </button>
+  </div>
+
+  <div *ngIf="!loading && !errorMessage && borrow.length === 0" class="riwaq-message riwaq-message-empty">
+    {{ 'return.empty' | t }}
+  </div>
+
+  <div *ngIf="!loading && !errorMessage && borrow.length > 0" class="riwaq-table-wrap">
+    <table class="riwaq-table">
+      <thead>
+        <tr>
+          <th>{{ 'user.details.bookId' | t }}</th>
+          <th>{{ 'return.issue' | t }}</th>
+          <th>{{ 'book.details.return' | t }}</th>
+          <th>{{ 'return.due' | t }}</th>
+          <th>{{ 'books.actions' | t }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let b of borrow">
+          <td>{{ b.bookId }}</td>
+          <td>{{ b.issueDate }}</td>
+          <td>
+            <span *ngIf="b.returnDate != null">{{ b.returnDate }}</span>
+            <span *ngIf="b.returnDate === null" class="badge-riwaq badge-en_attente">{{ 'return.inProgress' | t }}</span>
+          </td>
+          <td>{{ b.dueDate }}</td>
+          <td>
+            <button *ngIf="b.returnDate === null" (click)="returnBook(b.borrowId)" class="btn-riwaq">
+              {{ 'return.submit' | t }}
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

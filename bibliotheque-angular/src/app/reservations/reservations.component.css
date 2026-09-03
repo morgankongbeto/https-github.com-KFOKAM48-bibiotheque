@@ -1,0 +1,42 @@
+/* ── Filter Box ────────────────────────────────────────── */
+.filter-box {
+  min-width: 240px;
+}
+
+/* ── Reservation Details Grid ──────────────────────────── */
+.reservation-details {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 0;
+}
+
+.reservation-details div {
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  gap: 6px;
+  grid-template-columns: 160px 1fr;
+  padding-bottom: 12px;
+}
+
+.reservation-details dt {
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.reservation-details dd {
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* ── Responsive ────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .filter-box {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .reservation-details div {
+    grid-template-columns: 1fr;
+  }
+}

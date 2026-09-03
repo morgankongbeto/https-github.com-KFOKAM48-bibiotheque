@@ -1,0 +1,16 @@
+<app-header></app-header>
+
+<!-- Backend offline banner -->
+<div *ngIf="backendStatus.offline$ | async" class="riwaq-banner riwaq-banner-danger animate-fade-in-down">
+  <i-lucide name="wifi-off" [size]="18"></i-lucide>
+  <span>{{ 'backend.offline' | t }}</span>
+  <button class="btn-riwaq-sm" style="margin-left:auto; padding:4px 12px; font-size:0.78rem;"
+          (click)="retryConnection()">
+    {{ 'retry' | t }}
+  </button>
+</div>
+
+<main class="main-content page-enter">
+  <router-outlet></router-outlet>
+</main>
+<app-footer></app-footer>

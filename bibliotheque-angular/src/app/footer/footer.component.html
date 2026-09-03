@@ -1,0 +1,36 @@
+<footer class="riwaq-footer theme-transition">
+  <div class="footer-inner">
+    <!-- Brand column -->
+    <div class="footer-brand">
+      <a class="footer-logo" routerLink="/">
+        <span class="footer-logo-name">{{ 'brand.name' | t }}</span>
+        <span class="footer-logo-sub">{{ 'brand.sub' | t }}</span>
+      </a>
+      <p class="footer-desc">{{ 'footer.desc' | t }}</p>
+    </div>
+
+    <!-- Navigation column -->
+    <div class="footer-col">
+      <h4 class="footer-col-title">{{ 'footer.nav' | t }}</h4>
+      <ul class="footer-links">
+        <li><a routerLink="/books">{{ 'footer.books' | t }}</a></li>
+        <li><a routerLink="/users">{{ 'footer.users' | t }}</a></li>
+        <li><a routerLink="/reservations">{{ 'footer.reservations' | t }}</a></li>
+      </ul>
+    </div>
+
+    <!-- Legal column -->
+    <div class="footer-col">
+      <h4 class="footer-col-title">{{ 'footer.legal' | t }}</h4>
+      <ul class="footer-links">
+        <li><a href="#">{{ 'footer.privacy' | t }}</a></li>
+        <li><a href="#">{{ 'footer.terms' | t }}</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="footer-bottom">
+    <span>&copy; {{ currentYear }} {{ 'brand.name' | t }}. {{ 'footer.rights' | t }}</span>
+  </div>
+</footer>

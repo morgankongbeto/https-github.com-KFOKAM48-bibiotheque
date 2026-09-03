@@ -1,0 +1,36 @@
+<div class="page-container page-enter">
+  <div class="page-header animate-fade-in-up">
+    <h2>{{ 'book.update.title' | t }}</h2>
+    <p class="text-muted">{{ 'book.update.subtitle' | t }}</p>
+  </div>
+
+  <div class="riwaq-card animate-fade-in-up delay-2" style="max-width: 600px;">
+    <form (ngSubmit)="onSubmit()" autocomplete="off">
+      <div class="form-group">
+        <label class="form-label" for="bookName">{{ 'book.name' | t }}</label>
+        <input type="text" class="form-control" id="bookName" [(ngModel)]="book.bookName" name="bookName">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="bookAuthor">{{ 'book.author' | t }}</label>
+        <input type="text" class="form-control" id="bookAuthor" [(ngModel)]="book.bookAuthor" name="bookAuthor">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="bookGenre">{{ 'book.genre' | t }}</label>
+        <input type="text" class="form-control" id="bookGenre" [(ngModel)]="book.bookGenre" name="bookGenre">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="noOfCopies">{{ 'book.copies' | t }}</label>
+        <input type="number" class="form-control" id="noOfCopies" [(ngModel)]="book.noOfCopies" name="noOfCopies"
+               min="0">
+      </div>
+
+      <div class="d-flex gap-3" style="margin-top: 24px;">
+        <button class="btn-riwaq" type="submit">{{ 'book.save' | t }}</button>
+        <button class="btn-riwaq-ghost" type="button" routerLink="/books">{{ 'book.cancel' | t }}</button>
+      </div>
+    </form>
+  </div>
+</div>
