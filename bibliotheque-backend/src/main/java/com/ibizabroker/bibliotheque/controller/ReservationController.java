@@ -34,7 +34,7 @@ public class ReservationController {
             @ApiResponse(responseCode = "404", description = "Livre ou adhérent introuvable"),
             @ApiResponse(responseCode = "409", description = "Règle de gestion violée")
     })
-    @PreAuthorize("hasAnyRole('Admin', 'User')")
+    @PreAuthorize("hasAnyRole('ADHERENT', 'BIBLIOTHECAIRE', 'Admin')")
     @PostMapping
     public ResponseEntity<ReservationResponse> createReservation(@RequestBody ReservationRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED)
@@ -48,7 +48,7 @@ public class ReservationController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Réservations retournées")
     })
-    @PreAuthorize("hasAnyRole('Admin', 'User')")
+    @PreAuthorize("hasAnyRole('ADHERENT', 'BIBLIOTHECAIRE', 'Admin')")
     @GetMapping
     public List<ReservationResponse> getReservations(
             @RequestParam(required = false) ReservationStatus statut,
@@ -64,7 +64,7 @@ public class ReservationController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Réservations expirées retournées")
     })
-    @PreAuthorize("hasAnyRole('Admin', 'User')")
+    @PreAuthorize("hasAnyRole('ADHERENT', 'BIBLIOTHECAIRE', 'Admin')")
     @GetMapping("/expirees")
     public List<ReservationResponse> getExpiredReservations() {
         return reservationService.getExpiredReservations();
@@ -75,7 +75,7 @@ public class ReservationController {
             @ApiResponse(responseCode = "200", description = "Réservation retournée"),
             @ApiResponse(responseCode = "404", description = "Réservation introuvable")
     })
-    @PreAuthorize("hasAnyRole('Admin', 'User')")
+    @PreAuthorize("hasAnyRole('ADHERENT', 'BIBLIOTHECAIRE', 'Admin')")
     @GetMapping("/{id}")
     public ReservationResponse getReservationById(@PathVariable Integer id) {
         return reservationService.getReservationById(id);
@@ -87,7 +87,7 @@ public class ReservationController {
             @ApiResponse(responseCode = "404", description = "Réservation introuvable"),
             @ApiResponse(responseCode = "409", description = "Réservation non annulable")
     })
-    @PreAuthorize("hasAnyRole('Admin', 'User')")
+    @PreAuthorize("hasAnyRole('ADHERENT', 'BIBLIOTHECAIRE', 'Admin')")
     @PatchMapping("/{id}/annuler")
     public ReservationResponse cancelReservation(@PathVariable Integer id) {
         return reservationService.cancelReservation(id);
@@ -98,7 +98,7 @@ public class ReservationController {
             @ApiResponse(responseCode = "204", description = "Réservation supprimée"),
             @ApiResponse(responseCode = "404", description = "Réservation introuvable")
     })
-    @PreAuthorize("hasRole('Admin')")
+    @PreAuthorize("hasAnyRole('BIBLIOTHECAIRE', 'Admin')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteReservation(@PathVariable Integer id) {
         reservationService.deleteReservation(id);

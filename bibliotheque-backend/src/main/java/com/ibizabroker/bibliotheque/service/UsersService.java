@@ -61,6 +61,12 @@ public class UsersService {
                 .orElseThrow(() -> new NotFoundException("Aucun utilisateur trouvé avec l'id " + id + "."));
     }
 
+    @Transactional(readOnly = true)
+    public Users getUserByUsername(String username) {
+        return usersRepository.findByUsername(username)
+                .orElseThrow(() -> new NotFoundException("Aucun utilisateur trouvé avec le username " + username + "."));
+    }
+
     @Transactional
     public Users updateUser(Integer id, UserRequest request) {
         validateUpdateRequest(request);
@@ -87,6 +93,34 @@ public class UsersService {
                 throw new BadRequestException("role ne peut pas être vide.");
             }
             user.setRole(resolveRoles(request.getRole()));
+        }
+        if (request.getPassword() != null && !request.getPassword().trim().isEmpty()) {
+            user.setPassword(passwordEncoder.encode(request.getPassword()));
+        }
+
+        return usersRepository.save(user);
+    }
+
+    @Transactional
+    public Users updateMyProfile(String currentUsername, UserRequest request) {
+        validateUpdateRequest(request);
+
+        Users user = getUserByUsername(currentUsername);
+
+        if (request.getUsername() != null
+                && usersRepository.existsByUsernameAndUserIdNot(request.getUsername(), user.getUserId())) {
+            throw new BusinessException("Ce nom d'utilisateur existe déjà.");
+        }
+
+        if (request.getName() != null && usersRepository.existsByNameAndUserIdNot(request.getName(), user.getUserId())) {
+            throw new BusinessException("Ce nom existe déjà.");
+        }
+
+        if (request.getUsername() != null) {
+            user.setUsername(request.getUsername());
+        }
+        if (request.getName() != null) {
+            user.setName(request.getName());
         }
         if (request.getPassword() != null && !request.getPassword().trim().isEmpty()) {
             user.setPassword(passwordEncoder.encode(request.getPassword()));

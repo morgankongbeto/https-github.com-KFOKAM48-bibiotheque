@@ -9,14 +9,30 @@ export default function RegisterUser() {
   const [name, setName] = useState('');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [role, setRole] = useState('User');
+  const [role, setRole] = useState('ADHERENT');
+  const [error, setError] = useState('');
+
+  const getErrorMessage = (err: any) => {
+    const status = err?.response?.status ?? 0;
+    const message = err?.response?.data?.message;
+
+    if (message) return message;
+    if (status === 0) return t('error.serverOffline');
+    if (status === 401) return t('error.sessionExpired');
+    if (status === 403) return t('user.error.createForbidden');
+    if (status === 409) return t('user.error.createConflict');
+    return t('user.error.createFallback');
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError('');
     try {
       await usersApi.create({ name, username, password, role: [{ roleName: role }] } as any);
       navigate('/users');
-    } catch {}
+    } catch (err: any) {
+      setError(getErrorMessage(err));
+    }
   };
 
   return (
@@ -25,6 +41,12 @@ export default function RegisterUser() {
         <h2 className="mb-1 text-[1.9rem] font-semibold" style={{ fontFamily: 'var(--font-display)' }}>{t('user.create.title')}</h2>
         <p className="m-0 text-[0.95rem]" style={{ color: 'var(--text-secondary)' }}>{t('user.create.subtitle')}</p>
       </div>
+
+      {error && (
+        <div className="animate-fade-in mb-4 flex items-center gap-2.5 rounded-lg border border-red-900/25 px-4 py-3.5 text-[0.92rem]" style={{ backgroundColor: 'var(--color-danger-bg)', color: 'var(--color-danger)' }}>
+          {error}
+        </div>
+      )}
 
       <div className="animate-fade-in-up delay-2 max-w-[600px] rounded-2xl border border-[var(--border)] p-6" style={{ backgroundColor: 'var(--bg-surface)' }}>
         <form onSubmit={handleSubmit} autoComplete="off">
@@ -43,7 +65,8 @@ export default function RegisterUser() {
           <div className="mb-4.5">
             <label className="mb-1.5 block text-[0.85rem] font-medium" style={{ color: 'var(--text-secondary)' }} htmlFor="role">{t('user.role')}</label>
             <select className="w-full rounded-md border border-[var(--border)] bg-[var(--bg-input)] px-3.5 py-2.5 text-[0.95rem] outline-none transition-all focus:border-[var(--color-accent)] focus:shadow-[0_0_0_3px_var(--color-accent-muted)]" style={{ color: 'var(--text-primary)' }} id="role" value={role} onChange={(e) => setRole(e.target.value)}>
-              <option value="User">{t('user.role.user')}</option>
+              <option value="ADHERENT">{t('user.role.adherent')}</option>
+              <option value="BIBLIOTHECAIRE">{t('user.role.bibliothecaire')}</option>
               <option value="Admin">{t('user.role.admin')}</option>
             </select>
           </div>

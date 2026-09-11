@@ -36,39 +36,39 @@ export default function App() {
                   <Route path="logout" element={<Logout />} />
                   <Route path="forbidden" element={<Forbidden />} />
 
-                  {/* Admin routes */}
+                  {/* Protected routes */}
                   <Route path="books" element={
-                    <ProtectedRoute roles={['Admin']}><BooksList /></ProtectedRoute>
+                    <ProtectedRoute roles={['ADHERENT', 'BIBLIOTHECAIRE', 'Admin']}><BooksList /></ProtectedRoute>
                   } />
                   <Route path="create-book" element={
-                    <ProtectedRoute roles={['Admin']}><CreateBook /></ProtectedRoute>
+                    <ProtectedRoute roles={['BIBLIOTHECAIRE', 'Admin']}><CreateBook /></ProtectedRoute>
                   } />
                   <Route path="update-book/:bookId" element={
-                    <ProtectedRoute roles={['Admin']}><UpdateBook /></ProtectedRoute>
+                    <ProtectedRoute roles={['BIBLIOTHECAIRE', 'Admin']}><UpdateBook /></ProtectedRoute>
                   } />
                   <Route path="book-details/:bookId" element={
-                    <ProtectedRoute roles={['Admin']}><BookDetails /></ProtectedRoute>
+                    <ProtectedRoute roles={['ADHERENT', 'BIBLIOTHECAIRE', 'Admin']}><BookDetails /></ProtectedRoute>
                   } />
                   <Route path="users" element={
-                    <ProtectedRoute roles={['Admin']}><UsersList /></ProtectedRoute>
+                    <ProtectedRoute roles={['BIBLIOTHECAIRE', 'Admin']}><UsersList /></ProtectedRoute>
                   } />
                   <Route path="register-user" element={
-                    <ProtectedRoute roles={['Admin']}><RegisterUser /></ProtectedRoute>
+                    <ProtectedRoute roles={['BIBLIOTHECAIRE', 'Admin']}><RegisterUser /></ProtectedRoute>
                   } />
                   <Route path="update-user/:userId" element={
-                    <ProtectedRoute roles={['Admin']}><UpdateUser /></ProtectedRoute>
+                    <ProtectedRoute roles={['BIBLIOTHECAIRE', 'Admin']}><UpdateUser /></ProtectedRoute>
                   } />
                   <Route path="user-details/:userId" element={
-                    <ProtectedRoute roles={['Admin']}><UserDetails /></ProtectedRoute>
+                    <ProtectedRoute roles={['BIBLIOTHECAIRE', 'Admin']}><UserDetails /></ProtectedRoute>
                   } />
                   <Route path="reservations" element={
-                    <ProtectedRoute roles={['Admin']}><Reservations /></ProtectedRoute>
+                    <ProtectedRoute roles={['ADHERENT', 'BIBLIOTHECAIRE', 'Admin']}><Reservations /></ProtectedRoute>
                   } />
                   <Route path="borrow-book" element={
-                    <ProtectedRoute roles={['Admin']}><BorrowBook /></ProtectedRoute>
+                    <ProtectedRoute roles={['BIBLIOTHECAIRE', 'Admin']}><BorrowBook /></ProtectedRoute>
                   } />
                   <Route path="return-book" element={
-                    <ProtectedRoute roles={['Admin']}><ReturnBook /></ProtectedRoute>
+                    <ProtectedRoute roles={['BIBLIOTHECAIRE', 'Admin']}><ReturnBook /></ProtectedRoute>
                   } />
                 </Route>
               </Routes>

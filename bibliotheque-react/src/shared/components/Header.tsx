@@ -4,6 +4,7 @@ import { BookOpen, Users, Calendar, ArrowLeftRight, Moon, Sun, Globe, LogIn, Log
 import { useAuth } from '../../contexts/AuthContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import { useTranslation } from '../../contexts/I18nContext';
+import { canManageReservations, canManageUsers } from '../security/roles';
 
 export default function Header() {
   const { user, isLoggedIn, logout } = useAuth();
@@ -14,7 +15,8 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  const isAdmin = user?.roles?.some((r) => r.roleName === 'Admin') ?? false;
+  const userCanManageUsers = canManageUsers(user?.roles);
+  const userCanManageReservations = canManageReservations(user?.roles);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 10);
@@ -62,13 +64,15 @@ export default function Header() {
           <Link to="/books" className="flex items-center gap-2 rounded-md px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] no-underline transition-all hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]" onClick={closeMobile}>
             <BookOpen size={18} /> <span>{t('nav.books')}</span>
           </Link>
-          {isAdmin && (
+          {userCanManageReservations && (
+            <Link to="/reservations" className="flex items-center gap-2 rounded-md px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] no-underline transition-all hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]" onClick={closeMobile}>
+              <Calendar size={18} /> <span>{t('nav.reservations')}</span>
+            </Link>
+          )}
+          {userCanManageUsers && (
             <>
               <Link to="/users" className="flex items-center gap-2 rounded-md px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] no-underline transition-all hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]" onClick={closeMobile}>
                 <Users size={18} /> <span>{t('nav.users')}</span>
-              </Link>
-              <Link to="/reservations" className="flex items-center gap-2 rounded-md px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] no-underline transition-all hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]" onClick={closeMobile}>
-                <Calendar size={18} /> <span>{t('nav.reservations')}</span>
               </Link>
               <Link to="/borrow-book" className="flex items-center gap-2 rounded-md px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] no-underline transition-all hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]" onClick={closeMobile}>
                 <ArrowLeftRight size={18} /> <span>{t('nav.borrow')}</span>

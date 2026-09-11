@@ -78,13 +78,13 @@ export default function UsersList() {
                   <td className="px-4 py-3.5 text-[0.92rem]" style={{ borderBottom: '1px solid var(--border)' }}>{u.username}</td>
                   <td className="px-4 py-3.5 text-[0.92rem]" style={{ borderBottom: '1px solid var(--border)' }}>
                     <span className="inline-block rounded-full px-3 py-1 text-[0.75rem] font-semibold uppercase tracking-wide"
-                      style={u.role[0]?.roleName === 'Admin' ? { backgroundColor: 'var(--color-success-bg)', color: 'var(--color-success)' } : { backgroundColor: 'var(--color-info-bg)', color: 'var(--color-info)' }}>
+                      style={['Admin', 'BIBLIOTHECAIRE'].includes(u.role[0]?.roleName) ? { backgroundColor: 'var(--color-success-bg)', color: 'var(--color-success)' } : { backgroundColor: 'var(--color-info-bg)', color: 'var(--color-info)' }}>
                       {u.role[0]?.roleName}
                     </span>
                   </td>
                   <td className="px-4 py-3.5 text-[0.92rem]" style={{ borderBottom: '1px solid var(--border)' }}>
                     <div className="flex flex-wrap gap-2">
-                      {u.role[0]?.roleName === 'User' && (
+                      {u.role[0]?.roleName === 'ADHERENT' && (
                         <button className="rounded-md border border-[var(--accent)] bg-transparent px-3.5 py-1.5 text-[0.82rem] font-semibold text-[var(--color-accent)] transition-all hover:bg-[var(--color-accent-muted)]" onClick={() => navigate(`/user-details/${u.userId}`)}>
                           {t('users.history')}
                         </button>

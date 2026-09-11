@@ -24,7 +24,7 @@ public class BorrowController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Emprunt créé ou message d'indisponibilité retourné")
     })
-    @PreAuthorize("hasAnyRole('Admin', 'User')")
+    @PreAuthorize("hasAnyRole('ADHERENT', 'BIBLIOTHECAIRE', 'Admin')")
     @PostMapping
     public String borrowBook(@RequestBody Borrow borrow) {
         return borrowService.borrowBook(borrow);
@@ -34,7 +34,7 @@ public class BorrowController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Liste des emprunts retournée")
     })
-    @PreAuthorize("hasAnyRole('Admin', 'User')")
+    @PreAuthorize("hasAnyRole('ADHERENT', 'BIBLIOTHECAIRE', 'Admin')")
     @GetMapping
     public List<Borrow> getAllBorrow() {
         return borrowService.getAllBorrow();
@@ -44,7 +44,7 @@ public class BorrowController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Livre rendu")
     })
-    @PreAuthorize("hasAnyRole('Admin', 'User')")
+    @PreAuthorize("hasAnyRole('ADHERENT', 'BIBLIOTHECAIRE', 'Admin')")
     @PutMapping
     public Borrow returnBook(@RequestBody Borrow borrow) {
         return borrowService.returnBook(borrow);
@@ -54,7 +54,7 @@ public class BorrowController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Emprunts de l'utilisateur retournés")
     })
-    @PreAuthorize("hasAnyRole('Admin', 'User')")
+    @PreAuthorize("hasAnyRole('ADHERENT', 'BIBLIOTHECAIRE', 'Admin')")
     @GetMapping("user/{id}")
     public List<Borrow> booksBorrowedByUser(@PathVariable Integer id) {
         return borrowService.getBooksBorrowedByUser(id);
@@ -64,7 +64,7 @@ public class BorrowController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Historique du livre retourné")
     })
-    @PreAuthorize("hasAnyRole('Admin', 'User')")
+    @PreAuthorize("hasAnyRole('ADHERENT', 'BIBLIOTHECAIRE', 'Admin')")
     @GetMapping("book/{id}")
     public List<Borrow> bookBorrowHistory(@PathVariable Integer id) {
         return borrowService.getBookBorrowHistory(id);

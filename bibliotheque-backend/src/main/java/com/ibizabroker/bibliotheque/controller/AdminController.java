@@ -29,7 +29,7 @@ public class AdminController {
             @ApiResponse(responseCode = "401", description = "Utilisateur non authentifié"),
             @ApiResponse(responseCode = "409", description = "Username ou name déjà utilisé")
     })
-    @PreAuthorize("hasRole('Admin')")
+    @PreAuthorize("hasAnyRole('Admin', 'BIBLIOTHECAIRE')")
     @PostMapping("/users")
     public Users addUserByAdmin(@RequestBody UserRequest user) {
         return usersService.createUser(user);
@@ -42,7 +42,7 @@ public class AdminController {
             @ApiResponse(responseCode = "403", description = "Accès refusé")
     })
     @GetMapping("/users")
-    @PreAuthorize("hasRole('Admin')")
+    @PreAuthorize("hasAnyRole('Admin', 'BIBLIOTHECAIRE')")
     public List<Users> getAllUsers() {
         return usersService.getAllUsers();
     }
@@ -54,7 +54,7 @@ public class AdminController {
             @ApiResponse(responseCode = "403", description = "Accès refusé"),
             @ApiResponse(responseCode = "404", description = "Utilisateur introuvable")
     })
-    @PreAuthorize("hasRole('Admin')")
+    @PreAuthorize("hasAnyRole('Admin', 'BIBLIOTHECAIRE')")
     @GetMapping("/users/{id}")
     public ResponseEntity<Users> getUserById(@PathVariable Integer id) {
         Users user = usersService.getUserById(id);
@@ -70,7 +70,7 @@ public class AdminController {
             @ApiResponse(responseCode = "404", description = "Utilisateur introuvable"),
             @ApiResponse(responseCode = "409", description = "Username ou name déjà utilisé")
     })
-    @PreAuthorize("hasRole('Admin')")
+    @PreAuthorize("hasAnyRole('Admin', 'BIBLIOTHECAIRE')")
     @PutMapping("/users/{id}")
     public ResponseEntity<Users> updateUser(@PathVariable Integer id, @RequestBody UserRequest userDetails) {
         Users updatedUser = usersService.updateUser(id, userDetails);

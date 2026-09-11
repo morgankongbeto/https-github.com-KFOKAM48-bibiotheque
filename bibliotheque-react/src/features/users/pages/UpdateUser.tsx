@@ -9,15 +9,28 @@ export default function UpdateUser() {
   const { userId } = useParams<{ userId: string }>();
   const [name, setName] = useState('');
   const [username, setUsername] = useState('');
-  const [role, setRole] = useState('User');
+  const [role, setRole] = useState('ADHERENT');
   const [error, setError] = useState('');
+
+  const getErrorMessage = (err: any) => {
+    const status = err?.response?.status ?? 0;
+    const message = err?.response?.data?.message;
+
+    if (message) return message;
+    if (status === 0) return t('error.serverOffline');
+    if (status === 401) return t('error.sessionExpired');
+    if (status === 403) return t('user.error.updateForbidden');
+    if (status === 404) return t('user.error.notFound');
+    if (status === 409) return t('user.error.updateConflict');
+    return t('user.error.updateFallback');
+  };
 
   useEffect(() => {
     if (userId) {
       usersApi.getById(Number(userId)).then((u) => {
         setName(u.name);
         setUsername(u.username);
-        setRole(u.role[0]?.roleName || 'User');
+        setRole(u.role[0]?.roleName || 'ADHERENT');
       });
     }
   }, [userId]);
@@ -25,11 +38,12 @@ export default function UpdateUser() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!userId) return;
+    setError('');
     try {
       await usersApi.update(Number(userId), { name, username, role: [{ roleName: role }] });
       navigate('/users');
     } catch (err: any) {
-      setError(err.message || 'Error');
+      setError(getErrorMessage(err));
     }
   };
 
@@ -59,7 +73,8 @@ export default function UpdateUser() {
           <div className="mb-4.5">
             <label className="mb-1.5 block text-[0.85rem] font-medium" style={{ color: 'var(--text-secondary)' }} htmlFor="role">{t('user.role')}</label>
             <select className="w-full rounded-md border border-[var(--border)] bg-[var(--bg-input)] px-3.5 py-2.5 text-[0.95rem] outline-none transition-all focus:border-[var(--color-accent)] focus:shadow-[0_0_0_3px_var(--color-accent-muted)]" style={{ color: 'var(--text-primary)' }} id="role" value={role} onChange={(e) => setRole(e.target.value)}>
-              <option value="User">{t('user.role.user')}</option>
+              <option value="ADHERENT">{t('user.role.adherent')}</option>
+              <option value="BIBLIOTHECAIRE">{t('user.role.bibliothecaire')}</option>
               <option value="Admin">{t('user.role.admin')}</option>
             </select>
           </div>

@@ -11,8 +11,12 @@ import com.ibizabroker.bibliotheque.entity.ReservationStatus;
 import com.ibizabroker.bibliotheque.entity.Users;
 import com.ibizabroker.bibliotheque.exceptions.BadRequestException;
 import com.ibizabroker.bibliotheque.exceptions.BusinessException;
+import com.ibizabroker.bibliotheque.exceptions.ForbiddenException;
 import com.ibizabroker.bibliotheque.exceptions.NotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -49,6 +53,11 @@ public class ReservationService {
     public ReservationResponse createReservation(ReservationRequest request) {
         validateCreateRequest(request);
         expireOutdatedReservations();
+        Users currentUser = getAuthenticatedUser();
+
+        if (isAdherentOnly() && !currentUser.getUserId().equals(request.getAdherentId())) {
+            throw new ForbiddenException("Vous ne pouvez pas créer une réservation pour un autre adhérent.");
+        }
 
         Books livre = booksRepository.findById(request.getLivreId())
                 .orElseThrow(() -> new NotFoundException("Aucun livre trouvé avec l'id " + request.getLivreId() + "."));
@@ -73,7 +82,7 @@ public class ReservationService {
                 ACTIVE_STATUSES
         );
         if (activeReservations >= 3) {
-            throw new BusinessException("Cet adhérent a déjà 3 réservations actives.");
+            throw new BusinessException("RG-03: cet adhérent a déjà 3 réservations actives.");
         }
 
         Date dateReservation = new Date();
@@ -91,6 +100,14 @@ public class ReservationService {
     @Transactional
     public List<ReservationResponse> getReservations(ReservationStatus statut, Integer adherentId) {
         expireOutdatedReservations();
+        Users currentUser = getAuthenticatedUser();
+
+        if (isAdherentOnly()) {
+            if (adherentId != null && !currentUser.getUserId().equals(adherentId)) {
+                throw new ForbiddenException("Vous ne pouvez consulter que vos propres réservations.");
+            }
+            adherentId = currentUser.getUserId();
+        }
 
         List<Reservation> reservations;
 
@@ -112,6 +129,13 @@ public class ReservationService {
     @Transactional
     public List<ReservationResponse> getExpiredReservations() {
         expireOutdatedReservations();
+        Users currentUser = getAuthenticatedUser();
+
+        if (isAdherentOnly()) {
+            return reservationRepository.findByStatutAndAdherentUserId(ReservationStatus.EXPIREE, currentUser.getUserId()).stream()
+                    .map(this::toResponse)
+                    .collect(Collectors.toList());
+        }
 
         return reservationRepository.findByStatut(ReservationStatus.EXPIREE).stream()
                 .map(this::toResponse)
@@ -123,6 +147,7 @@ public class ReservationService {
         expireOutdatedReservations();
 
         Reservation reservation = findReservation(id);
+        checkReservationAccess(reservation);
         return toResponse(reservation);
     }
 
@@ -131,6 +156,7 @@ public class ReservationService {
         expireOutdatedReservations();
 
         Reservation reservation = findReservation(id);
+        checkReservationAccess(reservation);
 
         if (FINAL_STATUSES.contains(reservation.getStatut())) {
             throw new BusinessException("Cette réservation est terminée et ne peut plus changer d'état.");
@@ -149,6 +175,9 @@ public class ReservationService {
         expireOutdatedReservations();
 
         Reservation reservation = findReservation(id);
+        if (!isBibliothecaire()) {
+            throw new ForbiddenException("Seul un bibliothécaire peut supprimer une réservation.");
+        }
         reservationRepository.delete(reservation);
     }
 
@@ -178,6 +207,40 @@ public class ReservationService {
     private Reservation findReservation(Integer id) {
         return reservationRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Aucune réservation trouvée avec l'id " + id + "."));
+    }
+
+    private Users getAuthenticatedUser() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication == null || authentication.getName() == null) {
+            throw new ForbiddenException("Vous devez être connecté pour accéder aux réservations.");
+        }
+
+        return usersRepository.findByUsername(authentication.getName())
+                .orElseThrow(() -> new NotFoundException("Utilisateur connecté introuvable."));
+    }
+
+    private void checkReservationAccess(Reservation reservation) {
+        if (isAdherentOnly() && !reservation.getAdherent().getUserId().equals(getAuthenticatedUser().getUserId())) {
+            throw new ForbiddenException("Vous ne pouvez accéder qu'à vos propres réservations.");
+        }
+    }
+
+    private boolean isBibliothecaire() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        return authentication != null && authentication.getAuthorities().stream()
+                .map(GrantedAuthority::getAuthority)
+                .anyMatch(authority -> "ROLE_BIBLIOTHECAIRE".equals(authority) || "ROLE_Admin".equals(authority));
+    }
+
+    private boolean isAdherent() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        return authentication != null && authentication.getAuthorities().stream()
+                .map(GrantedAuthority::getAuthority)
+                .anyMatch("ROLE_ADHERENT"::equals);
+    }
+
+    private boolean isAdherentOnly() {
+        return isAdherent() && !isBibliothecaire();
     }
 
     private Date calculateExpirationDate(Date dateReservation) {

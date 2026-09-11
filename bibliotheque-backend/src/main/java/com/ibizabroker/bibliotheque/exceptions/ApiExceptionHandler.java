@@ -30,6 +30,11 @@ public class ApiExceptionHandler {
         return buildResponse(HttpStatus.CONFLICT, exception.getMessage());
     }
 
+    @ExceptionHandler(ForbiddenException.class)
+    public ResponseEntity<Map<String, String>> handleForbidden(ForbiddenException exception) {
+        return buildResponse(HttpStatus.FORBIDDEN, exception.getMessage());
+    }
+
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<Map<String, String>> handleTypeMismatch(MethodArgumentTypeMismatchException exception) {
         String name = exception.getName();
@@ -56,10 +61,28 @@ public class ApiExceptionHandler {
 
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<Map<String, String>> handleDataIntegrityViolation(DataIntegrityViolationException exception) {
-        return buildResponse(
-                HttpStatus.CONFLICT,
-                "Impossible d'enregistrer cette information. Vérifiez les données puis réessayez."
-        );
+        String technicalMessage = exception.getMostSpecificCause() != null
+                ? exception.getMostSpecificCause().getMessage()
+                : exception.getMessage();
+
+        if (technicalMessage != null) {
+            String lowerMessage = technicalMessage.toLowerCase();
+
+            if (lowerMessage.contains("username")) {
+                return buildResponse(HttpStatus.CONFLICT, "Ce nom d'utilisateur existe déjà.");
+            }
+            if (lowerMessage.contains("name")) {
+                return buildResponse(HttpStatus.CONFLICT, "Ce nom existe déjà.");
+            }
+            if (lowerMessage.contains("user_role")) {
+                return buildResponse(HttpStatus.CONFLICT, "Ce rôle est déjà associé à cet utilisateur.");
+            }
+            if (lowerMessage.contains("role")) {
+                return buildResponse(HttpStatus.CONFLICT, "Le rôle demandé n'est pas valide.");
+            }
+        }
+
+        return buildResponse(HttpStatus.CONFLICT, "Cette information existe déjà ou n'est pas valide.");
     }
 
     private ResponseEntity<Map<String, String>> buildResponse(HttpStatus status, String message) {
